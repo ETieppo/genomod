@@ -18,7 +18,11 @@ cargo clippy --all-targets -- -D warnings
 cargo test
 ```
 
-Continuous integration (`.github/workflows/ci.yml`) runs the same checks and a release build on Linux, macOS and Windows, and uploads each binary as a workflow artifact. A pull request must pass on all three.
+Continuous integration (`.github/workflows/ci.yml`) runs the same checks and a release build on Linux, macOS and Windows, and uploads each packaged binary as a workflow artifact. A pull request must pass on all three.
+
+## Releases
+
+Pushing a tag that starts with `v` (for example `v0.1.0`, matching the version in `Cargo.toml`) runs the same pipeline and then publishes a GitHub Release with `mod_toggler-linux-x86_64.tar.gz`, `mod_toggler-macos-arm64.tar.gz` and `mod_toggler-windows-x86_64.zip` attached.
 
 ## Project layout
 

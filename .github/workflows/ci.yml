@@ -18,14 +18,11 @@ jobs:
       matrix:
         include:
           - os: ubuntu-latest
-            target_name: linux
-            binary: mod_toggler
+            target_name: linux-x86_64
           - os: macos-latest
-            target_name: macos
-            binary: mod_toggler
+            target_name: macos-arm64
           - os: windows-latest
-            target_name: windows
-            binary: mod_toggler.exe
+            target_name: windows-x86_64
     steps:
       - uses: actions/checkout@v7
       - uses: dtolnay/rust-toolchain@stable
@@ -36,8 +33,34 @@ jobs:
       - run: cargo clippy --all-targets --locked -- -D warnings
       - run: cargo test --locked
       - run: cargo build --release --locked
+      - name: Package (Linux, macOS)
+        if: runner.os != 'Windows'
+        run: |
+          mkdir dist
+          tar -czf dist/mod_toggler-${{ matrix.target_name }}.tar.gz -C target/release mod_toggler
+      - name: Package (Windows)
+        if: runner.os == 'Windows'
+        shell: pwsh
+        run: |
+          New-Item -ItemType Directory dist
+          Compress-Archive -Path target/release/mod_toggler.exe -DestinationPath dist/mod_toggler-${{ matrix.target_name }}.zip
       - uses: actions/upload-artifact@v7
         with:
-          name: mod_toggler_${{ matrix.target_name }}
-          path: target/release/${{ matrix.binary }}
+          name: mod_toggler-${{ matrix.target_name }}
+          path: dist/*
           if-no-files-found: error
+
+  release:
+    needs: test_and_build
+    if: startsWith(github.ref, 'refs/tags/v')
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/download-artifact@v8
+        with:
+          path: dist
+          merge-multiple: true
+      - run: gh release create "$GITHUB_REF_NAME" dist/* --repo "$GITHUB_REPOSITORY" --title "$GITHUB_REF_NAME" --generate-notes
+        env:
+          GH_TOKEN: ${{ github.token }}
