@@ -6,6 +6,7 @@ pub mod fs_ops;
 pub mod game_profile_props;
 pub mod game_props;
 pub mod notice_props;
+pub mod poll;
 pub mod session;
 pub mod settings;
 pub mod system_open;

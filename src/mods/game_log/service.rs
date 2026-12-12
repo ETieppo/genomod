@@ -1,3 +1,4 @@
+use crate::core::poll::is_due;
 use crate::mods::game_log::state::GameLogStateProps;
 use std::fs;
 use std::path::Path;
@@ -6,9 +7,7 @@ use std::time::{Duration, Instant};
 pub const POLL_INTERVAL: Duration = Duration::from_secs(2);
 
 pub fn is_poll_due(state: &GameLogStateProps) -> bool {
-    state
-        .last_checked_at
-        .is_none_or(|checked_at| checked_at.elapsed() >= POLL_INTERVAL)
+    is_due(state.last_checked_at, POLL_INTERVAL)
 }
 
 pub fn detect_new_run(state: &mut GameLogStateProps, log_file: &Path) -> bool {
