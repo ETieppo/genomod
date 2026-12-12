@@ -42,5 +42,5 @@ Nickname = Hornet
 ";
 
 pub fn string_list(items: &[&str]) -> Vec<String> {
-    items.iter().map(|item| (*item).to_owned()).collect()
+	items.iter().map(|item| (*item).to_owned()).collect()
 }
