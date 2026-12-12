@@ -8,6 +8,17 @@ pub mod notice_props;
 pub mod session;
 pub mod settings;
 pub mod system_open;
+#[cfg(test)]
+pub mod test_support;
 pub mod theme;
 pub mod toast;
 pub mod widgets;
+
+#[cfg(test)]
+mod fs_ops_tests;
+#[cfg(test)]
+mod game_profile_props_tests;
+#[cfg(test)]
+mod session_tests;
+#[cfg(test)]
+mod settings_tests;
