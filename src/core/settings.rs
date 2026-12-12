@@ -1,4 +1,5 @@
 use crate::core::app_error::{AppErrorEnum, io_error};
+use crate::core::config_dir::config_root;
 use crate::core::enums::workspace_tab_enum::WorkspaceTabEnum;
 use crate::core::fs_ops::write_atomically;
 use crate::core::game_profile_props::GameProfileProps;
@@ -59,7 +60,7 @@ impl SettingsProps {
 }
 
 fn settings_path() -> Result<PathBuf, AppErrorEnum> {
-    dirs::config_dir()
+    config_root()
         .map(|dir| dir.join(SETTINGS_DIR_NAME).join(SETTINGS_FILE_NAME))
         .ok_or_else(|| {
             AppErrorEnum::Settings("no configuration directory on this system".to_owned())

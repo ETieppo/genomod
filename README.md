@@ -32,13 +32,14 @@ The binary is written to `target/release/mod_toggler` (`mod_toggler.exe` on Wind
 
 ## Settings
 
-Settings are stored in `mod_toggler/settings.toml` inside the OS config directory:
+Settings are stored in `mod_toggler/settings.toml` inside the config directory:
 
-| OS      | Path                                                        |
-| ------- | ----------------------------------------------------------- |
-| Linux   | `~/.config/mod_toggler/settings.toml`                       |
-| macOS   | `~/Library/Application Support/mod_toggler/settings.toml`   |
-| Windows | `%APPDATA%\mod_toggler\settings.toml`                       |
+| OS            | Path                                   |
+| ------------- | -------------------------------------- |
+| Linux, macOS  | `~/.config/mod_toggler/settings.toml`  |
+| Windows       | `%APPDATA%\mod_toggler\settings.toml`  |
+
+On Linux and macOS, `$XDG_CONFIG_HOME` is used instead of `~/.config` when it is set to an absolute path.
 
 ## Contributing
 

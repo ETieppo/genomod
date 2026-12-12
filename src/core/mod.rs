@@ -1,4 +1,5 @@
 pub mod app_error;
+pub mod config_dir;
 pub mod config_focus_props;
 pub mod enums;
 pub mod fs_ops;
@@ -14,6 +15,8 @@ pub mod theme;
 pub mod toast;
 pub mod widgets;
 
+#[cfg(all(test, unix))]
+mod config_dir_tests;
 #[cfg(test)]
 mod fs_ops_tests;
 #[cfg(test)]
