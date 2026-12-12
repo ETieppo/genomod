@@ -4,10 +4,11 @@ use crate::core::widgets::empty_state::empty_state;
 use crate::core::{theme, toast};
 use crate::mods::configurator::state::ConfiguratorStateProps;
 use crate::mods::game_log::state::GameLogStateProps;
+use crate::mods::launcher::state::LauncherStateProps;
 use crate::mods::mod_list::state::ModListStateProps;
 use crate::mods::profile::state::ProfileStateProps;
 use crate::mods::splash::state::SplashStateProps;
-use crate::mods::{configurator, game_log, library, mod_list, profile, splash, upload};
+use crate::mods::{configurator, game_log, launcher, library, mod_list, profile, splash, upload};
 use eframe::egui::{self, Margin, RichText, Ui};
 use egui_phosphor::regular as icon;
 
@@ -19,6 +20,7 @@ pub struct GenoModApp {
     configurator: ConfiguratorStateProps,
     profile: ProfileStateProps,
     game_log: GameLogStateProps,
+    launcher: LauncherStateProps,
     splash: SplashStateProps,
 }
 
@@ -33,6 +35,7 @@ impl GenoModApp {
             configurator: ConfiguratorStateProps::default(),
             profile: ProfileStateProps::default(),
             game_log: GameLogStateProps::default(),
+            launcher: LauncherStateProps::default(),
             splash: SplashStateProps::default(),
         }
     }
@@ -69,7 +72,10 @@ impl GenoModApp {
             |ui| {
                 ui.label(RichText::new(&game.name).size(26.0).strong());
             },
-            |ui| game_log::render::render_button(ui, &mut self.session),
+            |ui| {
+                launcher::render::render_buttons(ui, &mut self.session, &mut self.launcher);
+                game_log::render::render_button(ui, &mut self.session);
+            },
         );
         ui.add_space(theme::SPACING);
         match self.session.active_tab() {
@@ -93,6 +99,7 @@ impl eframe::App for GenoModApp {
         let ctx = ui.ctx().clone();
         upload::render::accept_dropped_files(&ctx, &mut self.session);
         game_log::render::watch(&ctx, &mut self.session, &mut self.game_log);
+        launcher::render::watch(&ctx, &mut self.session, &mut self.launcher);
         egui::Panel::top("header")
             .frame(
                 egui::Frame::new()

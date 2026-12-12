@@ -17,11 +17,15 @@ pub enum AppErrorEnum {
     },
     #[error("Could not move {} to the trash: {source}", .path.display())]
     Trash { path: PathBuf, source: trash::Error },
-    #[error("Could not open {}: {source}", .path.display())]
+    #[error("Could not open {target}: {source}")]
     Open {
-        path: PathBuf,
+        target: String,
         source: opener::OpenError,
     },
+    #[error("Could not stop {0}")]
+    Stop(String),
+    #[error("Could not read running processes: {0}")]
+    Processes(String),
     #[error("\"{0}\" already exists in the mods folder")]
     Conflict(String),
     #[error("Invalid settings file: {0}")]

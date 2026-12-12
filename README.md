@@ -15,6 +15,7 @@
 - **Config editor**: edits BepInEx `.cfg` files with typed controls (toggles, bounded numbers, choices, flags), descriptions and reset-to-default. Saving rewrites only the lines you changed, keeps line endings, and refuses to overwrite a file that changed on disk.
 - **Mod to config**: jumps from a mod to its config file, matched by the plugin GUID in the DLL or by file name.
 - **Game log**: shows an "Open log" notification when the game starts a new run.
+- **Run, rerun and stop**: starts the selected game through Steam (so its launch options, such as a BepInEx script, still apply), restarts it to reload mods, or closes it.
 - **Per-game profiles**: the mods folder, config folder, log path, plugin extension and disabled suffix can be set per game. BepInEx defaults are used out of the box.
 
 ## Requirements
