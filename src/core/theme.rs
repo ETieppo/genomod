@@ -1,6 +1,6 @@
 use eframe::egui::{self, Color32, CornerRadius, FontFamily, FontId, Margin, Stroke, TextStyle};
 
-pub const BACKGROUND: Color32 = Color32::from_rgb(14, 15, 19);
+pub const BACKGROUND: Color32 = Color32::from_rgb(15, 18, 20);
 pub const SURFACE: Color32 = Color32::from_rgb(21, 23, 29);
 pub const SURFACE_RAISED: Color32 = Color32::from_rgb(29, 32, 40);
 pub const SURFACE_HOVER: Color32 = Color32::from_rgb(38, 42, 52);
