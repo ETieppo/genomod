@@ -1,20 +1,18 @@
 use crate::APP_NAME;
 use crate::core::session::SessionProps;
 use crate::core::theme;
-use crate::mods::splash::service::{LOGO_PNG, decode_logo, frame_at, skipped_start};
+use crate::mods::splash::logo_render::paint_logo;
+use crate::mods::splash::service::{
+    LOGO_PNG, decode_logo, erase_gear_ring, frame_at, skipped_start,
+};
 use crate::mods::splash::splash_frame_props::SplashFrameProps;
 use crate::mods::splash::state::SplashStateProps;
-use eframe::egui::{
-    self, Align2, Color32, FontId, Id, Order, Pos2, Rect, Sense, TextureOptions, Ui, Vec2,
-};
+use eframe::egui::{self, Align2, FontId, Id, Order, Pos2, Rect, Sense, TextureOptions, Ui, Vec2};
 
 const LOGO_SCREEN_FRACTION: f32 = 0.32;
 const LOGO_MAX_SIZE: f32 = 260.0;
 const TITLE_SIZE: f32 = 30.0;
 const TITLE_GAP: f32 = 22.0;
-const ACCENT_WIDTH: f32 = 180.0;
-const ACCENT_HEIGHT: f32 = 3.0;
-const ACCENT_GAP: f32 = 16.0;
 
 pub fn render(ctx: &egui::Context, session: &mut SessionProps, state: &mut SplashStateProps) {
     if state.is_finished {
@@ -32,9 +30,10 @@ pub fn render(ctx: &egui::Context, session: &mut SessionProps, state: &mut Splas
         return;
     };
     if state.logo.is_none() {
-        state.logo = session
-            .report(decode_logo(LOGO_PNG))
-            .map(|image| ctx.load_texture("splash_logo", image, TextureOptions::LINEAR));
+        state.logo = session.report(decode_logo(LOGO_PNG)).map(|mut image| {
+            erase_gear_ring(&mut image);
+            ctx.load_texture("splash_logo", image, TextureOptions::LINEAR)
+        });
     }
     let screen = ctx.content_rect();
     egui::Area::new(Id::unique("splash"))
@@ -65,13 +64,12 @@ fn paint_frame(ui: &Ui, screen: Rect, state: &SplashStateProps, frame: &SplashFr
     let logo_size = (screen.width().min(screen.height()) * LOGO_SCREEN_FRACTION).min(LOGO_MAX_SIZE);
     let logo_center = screen.center() - Vec2::Y * (TITLE_SIZE + TITLE_GAP) * 0.5;
     if let Some(logo) = &state.logo {
-        let rect = Rect::from_center_size(logo_center, Vec2::splat(logo_size * frame.logo_scale));
-        let uv = Rect::from_min_max(Pos2::ZERO, Pos2::new(1.0, 1.0));
-        painter.image(
-            logo.id(),
-            rect,
-            uv,
-            Color32::WHITE.gamma_multiply(frame.logo_opacity * fade),
+        paint_logo(
+            painter,
+            Rect::from_center_size(logo_center, Vec2::splat(logo_size * frame.logo_scale)),
+            logo,
+            frame.gear_angle,
+            frame.logo_opacity * fade,
         );
     }
     let title_top = logo_center.y + logo_size * 0.5 + TITLE_GAP + frame.title_offset;
@@ -81,15 +79,5 @@ fn paint_frame(ui: &Ui, screen: Rect, state: &SplashStateProps, frame: &SplashFr
         APP_NAME,
         FontId::proportional(TITLE_SIZE),
         theme::TEXT.gamma_multiply(frame.title_opacity * fade),
-    );
-    let accent_top = title_top + TITLE_SIZE + ACCENT_GAP;
-    let accent_width = ACCENT_WIDTH * frame.accent_progress;
-    painter.rect_filled(
-        Rect::from_center_size(
-            Pos2::new(screen.center().x, accent_top),
-            Vec2::new(accent_width, ACCENT_HEIGHT),
-        ),
-        0.0,
-        theme::ACCENT.gamma_multiply(fade),
     );
 }
