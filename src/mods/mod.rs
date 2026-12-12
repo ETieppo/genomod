@@ -3,4 +3,5 @@ pub mod game_log;
 pub mod library;
 pub mod mod_list;
 pub mod profile;
+pub mod splash;
 pub mod upload;

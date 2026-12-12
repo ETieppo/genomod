@@ -26,6 +26,8 @@ pub enum AppErrorEnum {
     Conflict(String),
     #[error("Invalid settings file: {0}")]
     Settings(String),
+    #[error("Invalid image: {0}")]
+    Image(#[from] image::ImageError),
     #[error("{0}")]
     Validation(String),
 }

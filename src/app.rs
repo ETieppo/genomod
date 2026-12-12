@@ -6,7 +6,8 @@ use crate::mods::configurator::state::ConfiguratorStateProps;
 use crate::mods::game_log::state::GameLogStateProps;
 use crate::mods::mod_list::state::ModListStateProps;
 use crate::mods::profile::state::ProfileStateProps;
-use crate::mods::{configurator, game_log, library, mod_list, profile, upload};
+use crate::mods::splash::state::SplashStateProps;
+use crate::mods::{configurator, game_log, library, mod_list, profile, splash, upload};
 use eframe::egui::{self, Margin, RichText, Ui};
 use egui_phosphor::regular as icon;
 
@@ -18,6 +19,7 @@ pub struct ModTogglerApp {
     configurator: ConfiguratorStateProps,
     profile: ProfileStateProps,
     game_log: GameLogStateProps,
+    splash: SplashStateProps,
 }
 
 impl ModTogglerApp {
@@ -31,6 +33,7 @@ impl ModTogglerApp {
             configurator: ConfiguratorStateProps::default(),
             profile: ProfileStateProps::default(),
             game_log: GameLogStateProps::default(),
+            splash: SplashStateProps::default(),
         }
     }
 
@@ -112,5 +115,6 @@ impl eframe::App for ModTogglerApp {
             )
             .show(ui, |ui| self.render_workspace(ui));
         toast::render(&ctx, &mut self.session);
+        splash::render::render(&ctx, &mut self.session, &mut self.splash);
     }
 }
