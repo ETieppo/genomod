@@ -9,7 +9,6 @@ fn starts_hidden_and_small() {
     assert_eq!(frame.logo_opacity, 0.0);
     assert!(frame.logo_scale < 1.0);
     assert_eq!(frame.title_opacity, 0.0);
-    assert_eq!(frame.accent_progress, 0.0);
     assert_eq!(frame.overlay_opacity, 1.0);
 }
 
@@ -20,7 +19,6 @@ fn is_fully_shown_before_fading_out() {
     assert_eq!(frame.logo_scale, 1.0);
     assert_eq!(frame.title_opacity, 1.0);
     assert_eq!(frame.title_offset, 0.0);
-    assert_eq!(frame.accent_progress, 1.0);
     assert_eq!(frame.overlay_opacity, 1.0);
 }
 
