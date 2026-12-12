@@ -33,11 +33,45 @@ jobs:
       - run: cargo clippy --all-targets --locked -- -D warnings
       - run: cargo test --locked
       - run: cargo build --release --locked
-      - name: Package (Linux, macOS)
-        if: runner.os != 'Windows'
+      - name: Package (Linux)
+        if: runner.os == 'Linux'
         run: |
           mkdir dist
           tar -czf dist/genmod-${{ matrix.target_name }}.tar.gz -C target/release genmod
+      - name: Package (macOS)
+        if: runner.os == 'macOS'
+        run: |
+          version=$(cargo metadata --no-deps --format-version 1 | jq -r '.packages[0].version')
+          bundle="build/Geno Mod.app"
+          mkdir -p "$bundle/Contents/MacOS" "$bundle/Contents/Resources" build/genmod.iconset dist
+          cp target/release/genmod "$bundle/Contents/MacOS/genmod"
+          for size in 16 32 128 256 512; do
+            sips -z $size $size assets/logo.png --out build/genmod.iconset/icon_${size}x${size}.png
+            sips -z $((size * 2)) $((size * 2)) assets/logo.png --out build/genmod.iconset/icon_${size}x${size}@2x.png
+          done
+          iconutil -c icns build/genmod.iconset -o "$bundle/Contents/Resources/genmod.icns"
+          cat > "$bundle/Contents/Info.plist" <<EOF
+          <?xml version="1.0" encoding="UTF-8"?>
+          <!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+          <plist version="1.0">
+          <dict>
+            <key>CFBundleName</key><string>Geno Mod</string>
+            <key>CFBundleDisplayName</key><string>Geno Mod</string>
+            <key>CFBundleIdentifier</key><string>io.github.etieppo.genmod</string>
+            <key>CFBundleExecutable</key><string>genmod</string>
+            <key>CFBundleIconFile</key><string>genmod</string>
+            <key>CFBundlePackageType</key><string>APPL</string>
+            <key>CFBundleVersion</key><string>${version}</string>
+            <key>CFBundleShortVersionString</key><string>${version}</string>
+            <key>LSMinimumSystemVersion</key><string>11.0</string>
+            <key>NSHighResolutionCapable</key><true/>
+          </dict>
+          </plist>
+          EOF
+          plutil -lint "$bundle/Contents/Info.plist"
+          ln -s /Applications build/Applications
+          rm -rf build/genmod.iconset
+          hdiutil create -volname "Geno Mod" -srcfolder build -format UDZO dist/genmod-${{ matrix.target_name }}.dmg
       - name: Package (Windows)
         if: runner.os == 'Windows'
         shell: pwsh

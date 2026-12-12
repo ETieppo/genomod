@@ -22,7 +22,7 @@ Continuous integration (`.github/workflows/ci.yml`) runs the same checks and a r
 
 ## Releases
 
-Pushing a tag that starts with `v` (for example `v0.1.0`, matching the version in `Cargo.toml`) runs the same pipeline and then publishes a GitHub Release with `genmod-linux-x86_64.tar.gz`, `genmod-macos-arm64.tar.gz` and `genmod-windows-x86_64.zip` attached.
+Pushing a tag that starts with `v` (for example `v0.1.0`, matching the version in `Cargo.toml`) runs the same pipeline and then publishes a GitHub Release with `genmod-linux-x86_64.tar.gz`, `genmod-macos-arm64.dmg` (holding the `Geno Mod.app` bundle) and `genmod-windows-x86_64.zip` attached.
 
 ## Project layout
 
