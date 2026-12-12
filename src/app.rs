@@ -13,7 +13,7 @@ use egui_phosphor::regular as icon;
 
 const LIBRARY_WIDTH: f32 = 270.0;
 
-pub struct ModTogglerApp {
+pub struct GenoModApp {
     session: SessionProps,
     mod_list: ModListStateProps,
     configurator: ConfiguratorStateProps,
@@ -22,7 +22,7 @@ pub struct ModTogglerApp {
     splash: SplashStateProps,
 }
 
-impl ModTogglerApp {
+impl GenoModApp {
     pub fn new(ctx: &egui::Context) -> Self {
         theme::apply(ctx);
         let mut session = SessionProps::new();
@@ -88,7 +88,7 @@ impl ModTogglerApp {
     }
 }
 
-impl eframe::App for ModTogglerApp {
+impl eframe::App for GenoModApp {
     fn ui(&mut self, ui: &mut Ui, _frame: &mut eframe::Frame) {
         let ctx = ui.ctx().clone();
         upload::render::accept_dropped_files(&ctx, &mut self.session);

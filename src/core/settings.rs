@@ -7,7 +7,7 @@ use serde::{Deserialize, Serialize};
 use std::fs;
 use std::path::PathBuf;
 
-const SETTINGS_DIR_NAME: &str = "mod_toggler";
+const SETTINGS_DIR_NAME: &str = "genmod";
 const SETTINGS_FILE_NAME: &str = "settings.toml";
 
 #[derive(Clone, Debug, Default, Serialize, Deserialize)]

@@ -1,8 +1,8 @@
 <p align="center">
-  <img src="assets/logo.png" alt="Mod Toggler logo" width="160">
+  <img src="assets/logo.png" alt="Geno Mod logo" width="160">
 </p>
 
-<h1 align="center">Mod Toggler</h1>
+<h1 align="center">Geno Mod</h1>
 
 <p align="center">A desktop mod manager for Steam games, with a built-in BepInEx config editor.</p>
 
@@ -28,16 +28,16 @@
 cargo run --release
 ```
 
-The binary is written to `target/release/mod_toggler` (`mod_toggler.exe` on Windows).
+The binary is written to `target/release/genmod` (`genmod.exe` on Windows).
 
 ## Settings
 
-Settings are stored in `mod_toggler/settings.toml` inside the config directory:
+Settings are stored in `genmod/settings.toml` inside the config directory:
 
 | OS            | Path                                   |
 | ------------- | -------------------------------------- |
-| Linux, macOS  | `~/.config/mod_toggler/settings.toml`  |
-| Windows       | `%APPDATA%\mod_toggler\settings.toml`  |
+| Linux, macOS  | `~/.config/genmod/settings.toml`  |
+| Windows       | `%APPDATA%\genmod\settings.toml`  |
 
 On Linux and macOS, `$XDG_CONFIG_HOME` is used instead of `~/.config` when it is set to an absolute path.
 

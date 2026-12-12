@@ -37,16 +37,16 @@ jobs:
         if: runner.os != 'Windows'
         run: |
           mkdir dist
-          tar -czf dist/mod_toggler-${{ matrix.target_name }}.tar.gz -C target/release mod_toggler
+          tar -czf dist/genmod-${{ matrix.target_name }}.tar.gz -C target/release genmod
       - name: Package (Windows)
         if: runner.os == 'Windows'
         shell: pwsh
         run: |
           New-Item -ItemType Directory dist
-          Compress-Archive -Path target/release/mod_toggler.exe -DestinationPath dist/mod_toggler-${{ matrix.target_name }}.zip
+          Compress-Archive -Path target/release/genmod.exe -DestinationPath dist/genmod-${{ matrix.target_name }}.zip
       - uses: actions/upload-artifact@v7
         with:
-          name: mod_toggler-${{ matrix.target_name }}
+          name: genmod-${{ matrix.target_name }}
           path: dist/*
           if-no-files-found: error
 
