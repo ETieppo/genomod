@@ -31,6 +31,11 @@ cargo run --release
 
 The binary is written to `target/release/genmod` (`genmod.exe` on Windows).
 
+## On mac
+```
+bash xattr -dr com.apple.quarantine "/Applications/Geno Mod.app"
+```
+
 ## Settings
 
 Settings are stored in `genmod/settings.toml` inside the config directory:
