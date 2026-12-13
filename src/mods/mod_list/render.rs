@@ -6,9 +6,7 @@ use eframe::egui::Sense;
 use eframe::egui::Stroke;
 use eframe::egui::Ui;
 use eframe::egui::UiBuilder;
-use eframe::egui::{
-	self,
-};
+use eframe::egui::{self};
 use egui_phosphor::regular as icon;
 
 use crate::core::config_focus_props::ConfigFocusProps;
@@ -66,8 +64,7 @@ pub fn render(ui: &mut Ui, session: &mut SessionProps, state: &mut ModListStateP
 	if visible.is_empty() {
 		let hint = if state.entries.is_empty() {
 			"Drop a plugin, folder or .zip above."
-		}
-		else {
+		} else {
 			"No mod matches the filter."
 		};
 		empty_state(ui, icon::PACKAGE, "No mods here", hint);
@@ -99,8 +96,7 @@ fn refresh_if_stale(
 	state.missing_dir = !mods_dir.is_dir();
 	state.entries = if state.missing_dir {
 		Vec::new()
-	}
-	else {
+	} else {
 		session
 			.report(scan_mods(mods_dir, profile))
 			.unwrap_or_default()
@@ -153,8 +149,7 @@ fn render_mod_card(
 	let card = ui.scope_builder(UiBuilder::new().sense(Sense::click()), |ui| {
 		let outline = if ui.response().hovered() {
 			theme::ACCENT
-		}
-		else {
+		} else {
 			theme::BORDER
 		};
 		theme::card_frame()
@@ -204,8 +199,7 @@ fn render_mod_summary(ui: &mut Ui, index: usize, entry: &ModEntryProps) -> Optio
 		ui.spacing_mut().item_spacing.y = theme::LINE_GAP;
 		let name_color = if entry.state == ModStateEnum::Enabled {
 			theme::TEXT
-		}
-		else {
+		} else {
 			theme::TEXT_MUTED
 		};
 		ui.add(
@@ -219,8 +213,7 @@ fn render_mod_summary(ui: &mut Ui, index: usize, entry: &ModEntryProps) -> Optio
 		);
 		let subtitle_color = if entry.state == ModStateEnum::Empty {
 			theme::WARNING
-		}
-		else {
+		} else {
 			theme::TEXT_MUTED
 		};
 		ui.add(
@@ -280,7 +273,7 @@ fn apply_action(
 		ModActionEnum::OpenConfig(index) => {
 			let entry = &state.entries[index];
 			session.open_config_for(ConfigFocusProps {
-				mod_name:     entry.display_name.clone(),
+				mod_name: entry.display_name.clone(),
 				plugin_files: entry.plugin_files.clone(),
 			});
 		}
@@ -336,4 +329,6 @@ fn count_in_state(entries: &[ModEntryProps], state: ModStateEnum) -> usize {
 	entries.iter().filter(|entry| entry.state == state).count()
 }
 
-fn enabled_verb(enabled: bool) -> &'static str { if enabled { "Enabled" } else { "Disabled" } }
+fn enabled_verb(enabled: bool) -> &'static str {
+	if enabled { "Enabled" } else { "Disabled" }
+}

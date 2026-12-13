@@ -4,9 +4,7 @@ use eframe::egui::Align2;
 use eframe::egui::Margin;
 use eframe::egui::RichText;
 use eframe::egui::Stroke;
-use eframe::egui::{
-	self,
-};
+use eframe::egui::{self};
 use egui_phosphor::regular as icon;
 
 use crate::core::enums::notice_action_enum::NoticeActionEnum;
@@ -86,8 +84,7 @@ fn render_notice(ui: &mut egui::Ui, notice: &NoticeProps) -> Option<NoticeAction
 fn lifetime_of(notice: &NoticeProps) -> Duration {
 	if notice.action.is_some() {
 		ACTION_NOTICE_LIFETIME
-	}
-	else {
+	} else {
 		NOTICE_LIFETIME
 	}
 }

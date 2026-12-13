@@ -8,9 +8,7 @@ use eframe::egui::Sense;
 use eframe::egui::TextureOptions;
 use eframe::egui::Ui;
 use eframe::egui::Vec2;
-use eframe::egui::{
-	self,
-};
+use eframe::egui::{self};
 
 use crate::APP_NAME;
 use crate::core::session::SessionProps;
@@ -39,8 +37,7 @@ pub fn render(ctx: &egui::Context, session: &mut SessionProps, state: &mut Splas
 		state.started_at = Some(skipped_start(started_at, now));
 	}
 	let elapsed = (now - state.started_at.unwrap_or(now)) as f32;
-	let Some(frame) = frame_at(elapsed)
-	else {
+	let Some(frame) = frame_at(elapsed) else {
 		state.is_finished = true;
 		state.logo = None;
 		return;

@@ -2,9 +2,7 @@ use eframe::egui::Color32;
 use eframe::egui::Margin;
 use eframe::egui::RichText;
 use eframe::egui::Ui;
-use eframe::egui::{
-	self,
-};
+use eframe::egui::{self};
 
 const BADGE_FILL_OPACITY: f32 = 0.16;
 

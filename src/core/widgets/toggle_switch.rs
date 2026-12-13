@@ -4,9 +4,7 @@ use eframe::egui::Sense;
 use eframe::egui::Stroke;
 use eframe::egui::StrokeKind;
 use eframe::egui::Ui;
-use eframe::egui::{
-	self,
-};
+use eframe::egui::{self};
 
 use crate::core::theme;
 
@@ -27,8 +25,7 @@ pub fn toggle_switch(ui: &mut Ui, on: &mut bool) -> Response {
 		let knob_color = theme::TEXT_MUTED.lerp_to_gamma(theme::BACKGROUND, progress);
 		let outline = if response.hovered() {
 			theme::ACCENT
-		}
-		else {
+		} else {
 			theme::BORDER
 		};
 		let painter = ui.painter();

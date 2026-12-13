@@ -19,11 +19,11 @@ const UNKNOWN_TYPE_NAME: &str = "Unknown";
 #[derive(Default)]
 struct PendingMetadataProps {
 	description: Vec<String>,
-	type_name:   Option<String>,
+	type_name: Option<String>,
 	default_raw: Option<String>,
-	range:       Option<(f64, f64)>,
-	options:     Option<Vec<String>>,
-	is_flags:    bool,
+	range: Option<(f64, f64)>,
+	options: Option<Vec<String>>,
+	is_flags: bool,
 }
 
 pub fn parse_config(
@@ -45,8 +45,7 @@ pub fn parse_config(
 		{
 			section = Some(name.to_owned());
 			pending = PendingMetadataProps::default();
-		}
-		else if let Some(text) = trimmed.strip_prefix(DESCRIPTION_PREFIX) {
+		} else if let Some(text) = trimmed.strip_prefix(DESCRIPTION_PREFIX) {
 			let text = text.trim();
 			match section {
 				None if text.starts_with(TITLE_PREFIX) => title = Some(plugin_title(text)),
@@ -55,11 +54,9 @@ pub fn parse_config(
 				}
 				_ => pending.description.push(text.to_owned()),
 			}
-		}
-		else if trimmed.starts_with('#') {
+		} else if trimmed.starts_with('#') {
 			read_metadata_line(trimmed, &mut pending);
-		}
-		else if let (Some(section), Some((key, value))) = (&section, trimmed.split_once('=')) {
+		} else if let (Some(section), Some((key, value))) = (&section, trimmed.split_once('=')) {
 			let metadata = std::mem::take(&mut pending);
 			fields.push(build_field(
 				section,
@@ -76,8 +73,7 @@ pub fn parse_config(
 		guid,
 		line_ending: if content.contains("\r\n") {
 			"\r\n"
-		}
-		else {
+		} else {
 			"\n"
 		},
 		trailing_newline: content.ends_with('\n'),
@@ -90,17 +86,13 @@ pub fn parse_config(
 fn read_metadata_line(line: &str, pending: &mut PendingMetadataProps) {
 	if let Some(type_name) = line.strip_prefix(TYPE_PREFIX) {
 		pending.type_name = Some(type_name.trim().to_owned());
-	}
-	else if let Some(default_raw) = line.strip_prefix(DEFAULT_PREFIX) {
+	} else if let Some(default_raw) = line.strip_prefix(DEFAULT_PREFIX) {
 		pending.default_raw = Some(default_raw.trim().to_owned());
-	}
-	else if let Some(range) = line.strip_prefix(RANGE_PREFIX) {
+	} else if let Some(range) = line.strip_prefix(RANGE_PREFIX) {
 		pending.range = parse_range(range);
-	}
-	else if let Some(options) = line.strip_prefix(OPTIONS_PREFIX) {
+	} else if let Some(options) = line.strip_prefix(OPTIONS_PREFIX) {
 		pending.options = Some(split_list(options));
-	}
-	else if line.starts_with(FLAGS_MARKER) {
+	} else if line.starts_with(FLAGS_MARKER) {
 		pending.is_flags = true;
 	}
 }
@@ -148,8 +140,7 @@ fn setting_type_for(type_name: &str, metadata: &PendingMetadataProps) -> Setting
 	if let Some(options) = &metadata.options {
 		return if metadata.is_flags {
 			SettingTypeEnum::Flags(options.clone())
-		}
-		else {
+		} else {
 			SettingTypeEnum::Choice(options.clone())
 		};
 	}

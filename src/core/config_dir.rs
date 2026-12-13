@@ -13,7 +13,9 @@ pub fn config_root() -> Option<PathBuf> {
 }
 
 #[cfg(windows)]
-pub fn config_root() -> Option<PathBuf> { dirs::config_dir() }
+pub fn config_root() -> Option<PathBuf> {
+	dirs::config_dir()
+}
 
 #[cfg(unix)]
 pub fn xdg_config_home(

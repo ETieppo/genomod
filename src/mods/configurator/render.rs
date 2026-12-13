@@ -5,9 +5,7 @@ use eframe::egui::Layout;
 use eframe::egui::Margin;
 use eframe::egui::RichText;
 use eframe::egui::Ui;
-use eframe::egui::{
-	self,
-};
+use eframe::egui::{self};
 use egui_phosphor::regular as icon;
 
 use crate::core::config_focus_props::ConfigFocusProps;
@@ -103,8 +101,7 @@ fn reload_all(
 	state.missing_dir = !config_dir.is_dir();
 	state.files = if state.missing_dir {
 		Vec::new()
-	}
-	else {
+	} else {
 		session
 			.report(load_config_files(config_dir, extension))
 			.unwrap_or_default()
@@ -132,8 +129,7 @@ fn render_file_list(
 			let has_unsaved = state.files.iter().any(|file| file.dirty_count() > 0);
 			let hint = if has_unsaved {
 				"Reload all from disk (discards unsaved changes)"
-			}
-			else {
+			} else {
 				"Reload all from disk"
 			};
 			if ui
@@ -190,15 +186,13 @@ fn render_file_editor(
 		ui.with_layout(Layout::right_to_left(Align::Center), |ui| {
 			let save_label = if dirty_count > 0 {
 				format!("Save {dirty_count} change(s)")
-			}
-			else {
+			} else {
 				"Saved".to_owned()
 			};
 			let save_text = theme::icon_label(icon::FLOPPY_DISK, &save_label);
 			let save_button = if dirty_count > 0 {
 				theme::highlighted_button(save_text)
-			}
-			else {
+			} else {
 				theme::muted_button(save_text)
 			};
 			if ui

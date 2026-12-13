@@ -1,8 +1,6 @@
 use eframe::egui::RichText;
 use eframe::egui::Ui;
-use eframe::egui::{
-	self,
-};
+use eframe::egui::{self};
 use egui_phosphor::regular as icon;
 
 use crate::core::theme;
@@ -103,8 +101,7 @@ fn render_editor(ui: &mut Ui, setting_type: &SettingTypeEnum, value: &mut Settin
 			if *bounded && max.saturating_sub(*min) <= MAX_SLIDER_STEPS {
 				ui.spacing_mut().slider_width = width - 80.0;
 				ui.add(egui::Slider::new(number, *min..=*max));
-			}
-			else {
+			} else {
 				ui.add(egui::DragValue::new(number).range(*min..=*max).speed(1));
 			}
 		}
@@ -112,8 +109,7 @@ fn render_editor(ui: &mut Ui, setting_type: &SettingTypeEnum, value: &mut Settin
 			if *bounded {
 				ui.spacing_mut().slider_width = width - 80.0;
 				ui.add(egui::Slider::new(number, *min..=*max).max_decimals(FLOAT_DECIMALS));
-			}
-			else {
+			} else {
 				ui.add(
 					egui::DragValue::new(number)
 						.speed(FLOAT_DRAG_SPEED)
@@ -154,8 +150,7 @@ fn render_editor(ui: &mut Ui, setting_type: &SettingTypeEnum, value: &mut Settin
 fn toggle_flag(options: &[String], selected: &mut Vec<String>, option: &str, is_selected: bool) {
 	if is_selected {
 		selected.retain(|flag| flag != option);
-	}
-	else {
+	} else {
 		selected.push(option.to_owned());
 	}
 	selected.sort_by_key(|flag| options.iter().position(|candidate| candidate == flag));

@@ -9,7 +9,9 @@ use crate::mods::configurator::parser::parse_value;
 use crate::mods::configurator::test_fixtures::SAMPLE_CONFIG;
 use crate::mods::configurator::test_fixtures::string_list;
 
-fn sample() -> ConfigFileProps { parse_config(Path::new("config/camera.cfg"), SAMPLE_CONFIG, None) }
+fn sample() -> ConfigFileProps {
+	parse_config(Path::new("config/camera.cfg"), SAMPLE_CONFIG, None)
+}
 
 fn field<'a>(file: &'a ConfigFileProps, key: &str) -> &'a ConfigFieldProps {
 	file
@@ -51,15 +53,18 @@ fn parses_every_field_with_its_section_and_line() {
 		.iter()
 		.map(|field| (field.section.as_str(), field.key.as_str()))
 		.collect::<Vec<_>>();
-	assert_eq!(keys, [
-		("Camera", "FieldOfView"),
-		("Camera", "ShakeEnabled"),
-		("Camera", "SmoothingFrames"),
-		("Display", "Quality"),
-		("Display", "Hud"),
-		("Display", "Opacity"),
-		("Display", "Nickname"),
-	]);
+	assert_eq!(
+		keys,
+		[
+			("Camera", "FieldOfView"),
+			("Camera", "ShakeEnabled"),
+			("Camera", "SmoothingFrames"),
+			("Display", "Quality"),
+			("Display", "Hud"),
+			("Display", "Opacity"),
+			("Display", "Nickname"),
+		]
+	);
 	let field_of_view = field(&file, "FieldOfView");
 	assert_eq!(file.lines[field_of_view.line_index], "FieldOfView = 75.5");
 }
@@ -68,11 +73,14 @@ fn parses_every_field_with_its_section_and_line() {
 fn parses_bounded_floats_with_description_and_default() {
 	let file = sample();
 	let field_of_view = field(&file, "FieldOfView");
-	assert_eq!(field_of_view.setting_type, SettingTypeEnum::Float {
-		min:     30.0,
-		max:     120.0,
-		bounded: true,
-	});
+	assert_eq!(
+		field_of_view.setting_type,
+		SettingTypeEnum::Float {
+			min: 30.0,
+			max: 120.0,
+			bounded: true,
+		}
+	);
 	assert_eq!(
 		field_of_view.description,
 		"Field of view in degrees\nApplies after restart"
@@ -100,8 +108,8 @@ fn uses_natural_bounds_for_unbounded_integers() {
 	assert_eq!(
 		field(&file, "SmoothingFrames").setting_type,
 		SettingTypeEnum::Integer {
-			min:     i32::MIN.into(),
-			max:     i32::MAX.into(),
+			min: i32::MIN.into(),
+			max: i32::MAX.into(),
 			bounded: false,
 		}
 	);
@@ -181,13 +189,13 @@ fn detects_line_endings_and_trailing_newline() {
 #[test]
 fn parse_value_rejects_values_outside_the_type() {
 	let integer = SettingTypeEnum::Integer {
-		min:     0,
-		max:     10,
+		min: 0,
+		max: 10,
 		bounded: true,
 	};
 	let float = SettingTypeEnum::Float {
-		min:     0.0,
-		max:     1.0,
+		min: 0.0,
+		max: 1.0,
 		bounded: true,
 	};
 	let choice = SettingTypeEnum::Choice(string_list(&["On", "Off"]));

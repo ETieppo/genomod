@@ -9,14 +9,14 @@ const ANOTHER_APP_ID: u32 = 20;
 
 fn session(selected_app_id: Option<u32>) -> SessionProps {
 	SessionProps {
-		games:         Vec::new(),
-		settings:      SettingsProps {
+		games: Vec::new(),
+		settings: SettingsProps {
 			selected_app_id,
 			..SettingsProps::default()
 		},
-		notices:       Vec::new(),
+		notices: Vec::new(),
 		mods_revision: 0,
-		config_focus:  None,
+		config_focus: None,
 	}
 }
 

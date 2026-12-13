@@ -6,9 +6,7 @@ use eframe::egui::Stroke;
 use eframe::egui::StrokeKind;
 use eframe::egui::TextStyle;
 use eframe::egui::Ui;
-use eframe::egui::{
-	self,
-};
+use eframe::egui::{self};
 
 use crate::core::theme;
 

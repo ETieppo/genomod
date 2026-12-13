@@ -27,11 +27,11 @@ pub fn frame_at(elapsed: f32) -> Option<SplashFrameProps> {
 	let title = ease_out_cubic(phase_progress(elapsed, TITLE_START, TITLE_DURATION));
 	let fade_out = phase_progress(elapsed, FADE_OUT_START, FADE_OUT_DURATION);
 	Some(SplashFrameProps {
-		logo_opacity:    logo,
-		logo_scale:      LOGO_START_SCALE + (1.0 - LOGO_START_SCALE) * logo,
-		gear_angle:      -GEAR_SPEED * elapsed,
-		title_opacity:   title,
-		title_offset:    TITLE_RISE * (1.0 - title),
+		logo_opacity: logo,
+		logo_scale: LOGO_START_SCALE + (1.0 - LOGO_START_SCALE) * logo,
+		gear_angle: -GEAR_SPEED * elapsed,
+		title_opacity: title,
+		title_offset: TITLE_RISE * (1.0 - title),
 		overlay_opacity: 1.0 - ease_out_cubic(fade_out),
 	})
 }
@@ -44,7 +44,9 @@ pub fn phase_progress(elapsed: f32, start: f32, duration: f32) -> f32 {
 	((elapsed - start) / duration).clamp(0.0, 1.0)
 }
 
-pub fn ease_out_cubic(progress: f32) -> f32 { 1.0 - (1.0 - progress).powi(3) }
+pub fn ease_out_cubic(progress: f32) -> f32 {
+	1.0 - (1.0 - progress).powi(3)
+}
 
 pub fn smoothstep(progress: f32) -> f32 {
 	let clamped = progress.clamp(0.0, 1.0);

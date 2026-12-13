@@ -36,11 +36,9 @@ pub fn install(
 	fs::create_dir_all(mods_dir).map_err(io_error("create", mods_dir))?;
 	if source.is_dir() {
 		copy_dir_recursive(source, &target)?;
-	}
-	else if archive_stem.is_some() {
+	} else if archive_stem.is_some() {
 		extract_archive(source, &target)?;
-	}
-	else {
+	} else {
 		fs::copy(source, &target).map_err(io_error("copy", source))?;
 	}
 	Ok(target_name)
@@ -52,8 +50,7 @@ fn copy_dir_recursive(from: &Path, to: &Path) -> Result<(), AppErrorEnum> {
 		let target = to.join(entry_name(&path));
 		if path.is_dir() {
 			copy_dir_recursive(&path, &target)?;
-		}
-		else {
+		} else {
 			fs::copy(&path, &target).map_err(io_error("copy", &path))?;
 		}
 	}

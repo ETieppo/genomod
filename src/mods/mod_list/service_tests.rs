@@ -18,7 +18,9 @@ fn entry<'a>(entries: &'a [ModEntryProps], display_name: &str) -> &'a ModEntryPr
 		.unwrap_or_else(|| panic!("mod {display_name} not scanned"))
 }
 
-fn scan(dir: &Path) -> Vec<ModEntryProps> { scan_mods(dir, &test_profile()).unwrap() }
+fn scan(dir: &Path) -> Vec<ModEntryProps> {
+	scan_mods(dir, &test_profile()).unwrap()
+}
 
 #[test]
 fn scan_mods_lists_plugins_and_folders_only() {
@@ -32,10 +34,13 @@ fn scan_mods_lists_plugins_and_folders_only() {
 		.iter()
 		.map(|entry| (entry.display_name.as_str(), entry.kind, entry.state))
 		.collect::<Vec<_>>();
-	assert_eq!(summary, [
-		("Camera", ModKindEnum::Plugin, ModStateEnum::Enabled),
-		("Map", ModKindEnum::Plugin, ModStateEnum::Disabled),
-	]);
+	assert_eq!(
+		summary,
+		[
+			("Camera", ModKindEnum::Plugin, ModStateEnum::Enabled),
+			("Map", ModKindEnum::Plugin, ModStateEnum::Disabled),
+		]
+	);
 }
 
 #[test]
@@ -81,20 +86,19 @@ fn set_enabled_toggles_every_plugin_in_a_folder() {
 	write_file(dir.path(), "Pack/nested/b.dll.disabled", b"");
 	write_file(dir.path(), "Pack/readme.txt", b"");
 	set_enabled(entry(&scan(dir.path()), "Pack"), false, &test_profile()).unwrap();
-	assert_eq!(file_names(&dir.path().join("Pack")), [
-		"a.dll.disabled",
-		"nested",
-		"readme.txt"
-	]);
-	assert_eq!(file_names(&dir.path().join("Pack/nested")), [
-		"b.dll.disabled"
-	]);
+	assert_eq!(
+		file_names(&dir.path().join("Pack")),
+		["a.dll.disabled", "nested", "readme.txt"]
+	);
+	assert_eq!(
+		file_names(&dir.path().join("Pack/nested")),
+		["b.dll.disabled"]
+	);
 	set_enabled(entry(&scan(dir.path()), "Pack"), true, &test_profile()).unwrap();
-	assert_eq!(file_names(&dir.path().join("Pack")), [
-		"a.dll",
-		"nested",
-		"readme.txt"
-	]);
+	assert_eq!(
+		file_names(&dir.path().join("Pack")),
+		["a.dll", "nested", "readme.txt"]
+	);
 	assert_eq!(file_names(&dir.path().join("Pack/nested")), ["b.dll"]);
 }
 

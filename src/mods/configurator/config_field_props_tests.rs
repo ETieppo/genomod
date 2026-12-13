@@ -30,8 +30,8 @@ fn is_dirty_tracks_edits() {
 fn reset_to_default_restores_the_default() {
 	let mut integer = field(
 		SettingTypeEnum::Integer {
-			min:     0,
-			max:     9,
+			min: 0,
+			max: 9,
 			bounded: true,
 		},
 		SettingValueEnum::Integer(5),
@@ -58,8 +58,8 @@ fn reset_to_default_keeps_the_value_without_a_default() {
 fn serialized_line_rounds_floats() {
 	let float = field(
 		SettingTypeEnum::Float {
-			min:     0.0,
-			max:     1.0,
+			min: 0.0,
+			max: 1.0,
 			bounded: true,
 		},
 		SettingValueEnum::Float(0.1 + 0.2),

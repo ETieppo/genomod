@@ -1,8 +1,6 @@
 use eframe::egui::RichText;
 use eframe::egui::Ui;
-use eframe::egui::{
-	self,
-};
+use eframe::egui::{self};
 use egui_phosphor::regular as icon;
 
 use crate::core::session::SessionProps;
@@ -63,8 +61,7 @@ pub fn render(ui: &mut Ui, session: &mut SessionProps) {
 fn game_card(ui: &mut Ui, name: &str, app_id: u32, is_selected: bool, has_profile: bool) -> bool {
 	let detail = if has_profile {
 		format!("{app_id} · custom profile")
-	}
-	else {
+	} else {
 		app_id.to_string()
 	};
 	selectable_card(ui, is_selected, name, &detail, theme::TEXT_MUTED)

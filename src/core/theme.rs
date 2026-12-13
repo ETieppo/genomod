@@ -5,9 +5,7 @@ use eframe::egui::FontId;
 use eframe::egui::Margin;
 use eframe::egui::Stroke;
 use eframe::egui::TextStyle;
-use eframe::egui::{
-	self,
-};
+use eframe::egui::{self};
 
 pub const BACKGROUND: Color32 = Color32::from_rgb(15, 18, 20);
 pub const SURFACE: Color32 = Color32::from_rgb(21, 23, 29);
@@ -106,7 +104,9 @@ pub fn panel_frame(fill: Color32) -> egui::Frame {
 	egui::Frame::new().fill(fill).inner_margin(Margin::same(16))
 }
 
-pub fn icon_label(icon: &str, text: &str) -> String { format!("{icon}  {text}") }
+pub fn icon_label(icon: &str, text: &str) -> String {
+	format!("{icon}  {text}")
+}
 
 pub fn highlighted_button(text: impl Into<String>) -> egui::Button<'static> {
 	solid_button(text.into(), ACCENT)

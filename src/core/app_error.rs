@@ -6,21 +6,18 @@ pub enum AppErrorEnum {
 	#[error("Could not {action} {}: {source}", .path.display())]
 	Io {
 		action: &'static str,
-		path:   PathBuf,
+		path: PathBuf,
 		source: std::io::Error,
 	},
 	#[error("Steam library not found: {0}")]
 	Steam(#[from] steamlocate::Error),
 	#[error("Invalid archive {}: {source}", .path.display())]
 	Archive {
-		path:   PathBuf,
+		path: PathBuf,
 		source: zip::result::ZipError,
 	},
 	#[error("Could not move {} to the trash: {source}", .path.display())]
-	Trash {
-		path:   PathBuf,
-		source: trash::Error,
-	},
+	Trash { path: PathBuf, source: trash::Error },
 	#[error("Could not open {target}: {source}")]
 	Open {
 		target: String,

@@ -2,9 +2,7 @@ use eframe::egui::Color32;
 use eframe::egui::RichText;
 use eframe::egui::Sense;
 use eframe::egui::Ui;
-use eframe::egui::{
-	self,
-};
+use eframe::egui::{self};
 
 use crate::core::theme;
 

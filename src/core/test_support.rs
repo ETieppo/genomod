@@ -31,7 +31,9 @@ pub fn file_names(dir: &Path) -> Vec<String> {
 	names
 }
 
-pub fn test_profile() -> GameProfileProps { GameProfileProps::bepinex(TEST_APP_ID) }
+pub fn test_profile() -> GameProfileProps {
+	GameProfileProps::bepinex(TEST_APP_ID)
+}
 
 pub fn test_game(app_id: u32) -> GameProps {
 	GameProps {

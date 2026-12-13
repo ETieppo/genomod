@@ -15,14 +15,14 @@ const BEPINEX_LOG_FILE: &str = "BepInEx/LogOutput.log";
 
 #[derive(Clone, Debug, PartialEq, Eq, Serialize, Deserialize)]
 pub struct GameProfileProps {
-	pub app_id:              u32,
-	pub mods_relative_dir:   String,
-	pub plugin_extension:    String,
-	pub disabled_suffix:     String,
+	pub app_id: u32,
+	pub mods_relative_dir: String,
+	pub plugin_extension: String,
+	pub disabled_suffix: String,
 	pub config_relative_dir: String,
-	pub config_extension:    String,
+	pub config_extension: String,
 	#[serde(default = "bepinex_log_file")]
-	pub log_relative_path:   String,
+	pub log_relative_path: String,
 }
 
 impl GameProfileProps {
@@ -46,11 +46,15 @@ impl GameProfileProps {
 		game.install_dir.join(&self.config_relative_dir)
 	}
 
-	pub fn plugin_suffix(&self) -> String { format!(".{}", self.plugin_extension) }
+	pub fn plugin_suffix(&self) -> String {
+		format!(".{}", self.plugin_extension)
+	}
 
 	pub fn log_file(&self, game: &GameProps) -> PathBuf {
 		game.install_dir.join(&self.log_relative_path)
 	}
 }
 
-fn bepinex_log_file() -> String { BEPINEX_LOG_FILE.to_owned() }
+fn bepinex_log_file() -> String {
+	BEPINEX_LOG_FILE.to_owned()
+}

@@ -1,9 +1,7 @@
 use eframe::egui::Margin;
 use eframe::egui::RichText;
 use eframe::egui::Ui;
-use eframe::egui::{
-	self,
-};
+use eframe::egui::{self};
 use egui_phosphor::regular as icon;
 
 use crate::core::enums::workspace_tab_enum::WorkspaceTabEnum;
@@ -29,13 +27,13 @@ use crate::mods::upload;
 const LIBRARY_WIDTH: f32 = 270.0;
 
 pub struct GenoModApp {
-	session:      SessionProps,
-	mod_list:     ModListStateProps,
+	session: SessionProps,
+	mod_list: ModListStateProps,
 	configurator: ConfiguratorStateProps,
-	profile:      ProfileStateProps,
-	game_log:     GameLogStateProps,
-	launcher:     LauncherStateProps,
-	splash:       SplashStateProps,
+	profile: ProfileStateProps,
+	game_log: GameLogStateProps,
+	launcher: LauncherStateProps,
+	splash: SplashStateProps,
 }
 
 impl GenoModApp {
@@ -61,8 +59,7 @@ impl GenoModApp {
 				let label = theme::icon_label(tab.icon(), tab.label());
 				let button = if is_active {
 					theme::highlighted_button(label)
-				}
-				else {
+				} else {
 					theme::muted_button(label)
 				};
 				if ui.add(button).clicked() {
@@ -73,8 +70,7 @@ impl GenoModApp {
 	}
 
 	fn render_workspace(&mut self, ui: &mut Ui) {
-		let Some(game) = self.session.selected_game().cloned()
-		else {
+		let Some(game) = self.session.selected_game().cloned() else {
 			empty_state(
 				ui,
 				icon::GAME_CONTROLLER,

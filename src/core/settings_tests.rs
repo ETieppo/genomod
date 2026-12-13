@@ -35,8 +35,8 @@ fn upsert_profile_adds_then_replaces() {
 fn settings_round_trip_through_toml() {
 	let mut settings = SettingsProps {
 		selected_app_id: Some(APP_ID),
-		active_tab:      WorkspaceTabEnum::Config,
-		profiles:        Vec::new(),
+		active_tab: WorkspaceTabEnum::Config,
+		profiles: Vec::new(),
 	};
 	settings.upsert_profile(custom_profile());
 	let restored: SettingsProps =

@@ -1,9 +1,7 @@
 use std::time::Instant;
 
 use eframe::egui::Ui;
-use eframe::egui::{
-	self,
-};
+use eframe::egui::{self};
 use egui_phosphor::regular as icon;
 use sysinfo::Signal;
 
@@ -23,8 +21,7 @@ use crate::mods::launcher::service::stop;
 use crate::mods::launcher::state::LauncherStateProps;
 
 pub fn watch(ctx: &egui::Context, session: &mut SessionProps, state: &mut LauncherStateProps) {
-	let Some(game) = session.selected_game().cloned()
-	else {
+	let Some(game) = session.selected_game().cloned() else {
 		return;
 	};
 	if state.app_id != Some(game.app_id) {
@@ -43,8 +40,7 @@ pub fn watch(ctx: &egui::Context, session: &mut SessionProps, state: &mut Launch
 		state.system = session.report(create_system());
 		state.is_detection_unavailable = state.system.is_none();
 	}
-	let Some(system) = state.system.as_mut()
-	else {
+	let Some(system) = state.system.as_mut() else {
 		return;
 	};
 	let now = Instant::now();
@@ -70,8 +66,7 @@ pub fn watch(ctx: &egui::Context, session: &mut SessionProps, state: &mut Launch
 }
 
 pub fn render_buttons(ui: &mut Ui, session: &mut SessionProps, state: &mut LauncherStateProps) {
-	let Some(game) = session.selected_game().cloned()
-	else {
+	let Some(game) = session.selected_game().cloned() else {
 		return;
 	};
 	let busy_label = match state.phase {
@@ -144,8 +139,7 @@ fn request_stop(
 	game: &GameProps,
 	phase: LaunchPhaseEnum,
 ) {
-	let Some(system) = state.system.as_ref()
-	else {
+	let Some(system) = state.system.as_ref() else {
 		return;
 	};
 	let result = stop(system, &state.running_pids, Signal::Term, &game.name);

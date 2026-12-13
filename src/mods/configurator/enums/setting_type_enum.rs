@@ -1,16 +1,8 @@
 #[derive(Clone, Debug, PartialEq)]
 pub enum SettingTypeEnum {
 	Boolean,
-	Integer {
-		min:     i64,
-		max:     i64,
-		bounded: bool,
-	},
-	Float {
-		min:     f64,
-		max:     f64,
-		bounded: bool,
-	},
+	Integer { min: i64, max: i64, bounded: bool },
+	Float { min: f64, max: f64, bounded: bool },
 	Text,
 	Choice(Vec<String>),
 	Flags(Vec<String>),

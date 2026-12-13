@@ -4,9 +4,7 @@ use eframe::egui::FontId;
 use eframe::egui::RichText;
 use eframe::egui::Stroke;
 use eframe::egui::Ui;
-use eframe::egui::{
-	self,
-};
+use eframe::egui::{self};
 use egui_phosphor::regular as icon;
 
 use crate::core::enums::notice_level_enum::NoticeLevelEnum;
@@ -34,15 +32,13 @@ pub fn accept_dropped_files(ctx: &egui::Context, session: &mut SessionProps) {
 }
 
 pub fn render(ui: &mut Ui, session: &mut SessionProps) {
-	let Some(profile) = session.selected_profile()
-	else {
+	let Some(profile) = session.selected_profile() else {
 		return;
 	};
 	let is_hovering = ui.ctx().input(|input| !input.raw.hovered_files.is_empty());
 	let (fill, stroke) = if is_hovering {
 		(theme::SURFACE_RAISED, Stroke::new(1.5, theme::ACCENT))
-	}
-	else {
+	} else {
 		(theme::SURFACE, Stroke::new(1.0, theme::BORDER))
 	};
 	let mut picked = Vec::new();
@@ -92,8 +88,7 @@ pub fn render(ui: &mut Ui, session: &mut SessionProps) {
 						ui.spacing_mut().item_spacing.y = theme::LINE_GAP;
 						let title = if is_hovering {
 							"Release to install"
-						}
-						else {
+						} else {
 							"Drop mods anywhere in the window"
 						};
 						ui.add(egui::Label::new(RichText::new(title).strong().size(TITLE_SIZE)).truncate());

@@ -18,9 +18,9 @@ const SETTINGS_FILE_NAME: &str = "settings.toml";
 pub struct SettingsProps {
 	pub selected_app_id: Option<u32>,
 	#[serde(default)]
-	pub active_tab:      WorkspaceTabEnum,
+	pub active_tab: WorkspaceTabEnum,
 	#[serde(default)]
-	pub profiles:        Vec<GameProfileProps>,
+	pub profiles: Vec<GameProfileProps>,
 }
 
 impl SettingsProps {

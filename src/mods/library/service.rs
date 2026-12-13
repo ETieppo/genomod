@@ -9,8 +9,7 @@ pub fn discover_games() -> Result<Vec<GameProps>, AppErrorEnum> {
 	for library in steam_dir.libraries()?.filter_map(Result::ok) {
 		for app in library.apps().filter_map(Result::ok) {
 			let install_dir = library.resolve_app_dir(&app);
-			let Some(name) = app.name.clone()
-			else {
+			let Some(name) = app.name.clone() else {
 				continue;
 			};
 			if !install_dir.is_dir() {

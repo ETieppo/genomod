@@ -1,7 +1,5 @@
 use eframe::egui::Ui;
-use eframe::egui::{
-	self,
-};
+use eframe::egui::{self};
 use egui_phosphor::regular as icon;
 
 use crate::core::enums::notice_action_enum::NoticeActionEnum;
@@ -32,7 +30,7 @@ pub fn watch(ctx: &egui::Context, session: &mut SessionProps, state: &mut GameLo
 			format!("{} wrote a new log", game.name),
 			NoticeActionEnum::OpenFile {
 				label: OPEN_LOG_LABEL,
-				path:  log_file,
+				path: log_file,
 			},
 		);
 	}

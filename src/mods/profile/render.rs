@@ -1,8 +1,6 @@
 use eframe::egui::RichText;
 use eframe::egui::Ui;
-use eframe::egui::{
-	self,
-};
+use eframe::egui::{self};
 use egui_phosphor::regular as icon;
 
 use crate::core::enums::notice_level_enum::NoticeLevelEnum;
@@ -62,8 +60,7 @@ pub fn render(ui: &mut Ui, session: &mut SessionProps, state: &mut ProfileStateP
 			*draft = GameProfileProps::bepinex(stored.app_id);
 		}
 	});
-	let Some(profile) = to_save
-	else {
+	let Some(profile) = to_save else {
 		return;
 	};
 	if session.report(validate(&profile)).is_some() {
@@ -89,8 +86,7 @@ fn save_button(is_dirty: bool) -> egui::Button<'static> {
 	let label = theme::icon_label(icon::FLOPPY_DISK, "Save profile");
 	if is_dirty {
 		theme::highlighted_button(label)
-	}
-	else {
+	} else {
 		theme::muted_button(label)
 	}
 }

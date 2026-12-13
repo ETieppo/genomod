@@ -4,7 +4,9 @@ use std::path::PathBuf;
 
 use crate::core::config_dir::xdg_config_home;
 
-fn home() -> Option<PathBuf> { Some(PathBuf::from("/home/user")) }
+fn home() -> Option<PathBuf> {
+	Some(PathBuf::from("/home/user"))
+}
 
 #[test]
 fn uses_an_absolute_xdg_config_home() {

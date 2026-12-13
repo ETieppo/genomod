@@ -2,9 +2,7 @@ use eframe::egui::Align;
 use eframe::egui::FontId;
 use eframe::egui::Layout;
 use eframe::egui::Ui;
-use eframe::egui::{
-	self,
-};
+use eframe::egui::{self};
 
 pub fn text_stack_height(ui: &Ui, fonts: &[FontId], line_gap: f32) -> f32 {
 	let lines_height = ui.ctx().fonts_mut(|font_view| {

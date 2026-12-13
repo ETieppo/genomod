@@ -12,21 +12,21 @@ use crate::core::notice_props::NoticeProps;
 use crate::core::settings::SettingsProps;
 
 pub struct SessionProps {
-	pub games:         Vec<GameProps>,
-	pub settings:      SettingsProps,
-	pub notices:       Vec<NoticeProps>,
+	pub games: Vec<GameProps>,
+	pub settings: SettingsProps,
+	pub notices: Vec<NoticeProps>,
 	pub mods_revision: u64,
-	pub config_focus:  Option<ConfigFocusProps>,
+	pub config_focus: Option<ConfigFocusProps>,
 }
 
 impl SessionProps {
 	pub fn new() -> Self {
 		let mut session = Self {
-			games:         Vec::new(),
-			settings:      SettingsProps::default(),
-			notices:       Vec::new(),
+			games: Vec::new(),
+			settings: SettingsProps::default(),
+			notices: Vec::new(),
 			mods_revision: 0,
-			config_focus:  None,
+			config_focus: None,
 		};
 		if let Some(settings) = session.report(SettingsProps::load()) {
 			session.settings = settings;
@@ -78,7 +78,9 @@ impl SessionProps {
 		self.mark_mods_changed();
 	}
 
-	pub fn mark_mods_changed(&mut self) { self.mods_revision += 1; }
+	pub fn mark_mods_changed(&mut self) {
+		self.mods_revision += 1;
+	}
 
 	pub fn notify(&mut self, level: NoticeLevelEnum, message: impl Into<String>) {
 		self.push_notice(level, message.into(), None);
@@ -93,7 +95,9 @@ impl SessionProps {
 		self.push_notice(level, message.into(), Some(action));
 	}
 
-	pub fn active_tab(&self) -> WorkspaceTabEnum { self.settings.active_tab }
+	pub fn active_tab(&self) -> WorkspaceTabEnum {
+		self.settings.active_tab
+	}
 
 	pub fn set_active_tab(&mut self, tab: WorkspaceTabEnum) {
 		if self.settings.active_tab == tab {

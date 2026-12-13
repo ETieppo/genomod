@@ -52,8 +52,7 @@ pub fn gear_outline(rotation: f32) -> Vec<Pos2> {
 				let angle = start_angle + (end_angle - start_angle) * step as f32 / steps as f32;
 				polar(angle, start_radius)
 			}));
-		}
-		else {
+		} else {
 			points.push(polar(start_angle, start_radius));
 		}
 	}
@@ -69,8 +68,7 @@ pub fn is_in_erased_ring(position: Pos2) -> bool {
 	let angle = offset.angle().rem_euclid(TAU);
 	let unwrapped = if angle < ERASE_START_ANGLE {
 		angle + TAU
-	}
-	else {
+	} else {
 		angle
 	};
 	(ERASE_INNER_RADIUS..=ERASE_OUTER_RADIUS).contains(&radius)
@@ -84,8 +82,7 @@ fn tooth_centers(rotation: f32) -> Vec<f32> {
 			let angle = (rotation + step * tooth as f32).rem_euclid(TAU);
 			if angle < RING_START_ANGLE {
 				angle + TAU
-			}
-			else {
+			} else {
 				angle
 			}
 		})
@@ -98,4 +95,6 @@ fn distance_to_ring_end(angle: f32) -> f32 {
 	(angle - RING_START_ANGLE).min(RING_END_ANGLE - angle)
 }
 
-fn polar(angle: f32, radius: f32) -> Pos2 { GEAR_CENTER + Vec2::angled(angle) * radius }
+fn polar(angle: f32, radius: f32) -> Pos2 {
+	GEAR_CENTER + Vec2::angled(angle) * radius
+}

@@ -5,20 +5,22 @@ const EMPTY_FLAGS_VALUE: &str = "None";
 
 #[derive(Clone, Debug)]
 pub struct ConfigFieldProps {
-	pub section:                String,
-	pub key:                    String,
-	pub description:            String,
-	pub type_name:              String,
-	pub setting_type:           SettingTypeEnum,
-	pub default_value:          Option<SettingValueEnum>,
-	pub line_index:             usize,
-	pub original:               SettingValueEnum,
-	pub current:                SettingValueEnum,
+	pub section: String,
+	pub key: String,
+	pub description: String,
+	pub type_name: String,
+	pub setting_type: SettingTypeEnum,
+	pub default_value: Option<SettingValueEnum>,
+	pub line_index: usize,
+	pub original: SettingValueEnum,
+	pub current: SettingValueEnum,
 	pub has_unrecognized_value: bool,
 }
 
 impl ConfigFieldProps {
-	pub fn is_dirty(&self) -> bool { self.current != self.original }
+	pub fn is_dirty(&self) -> bool {
+		self.current != self.original
+	}
 
 	pub fn differs_from_default(&self) -> bool {
 		self

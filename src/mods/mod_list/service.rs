@@ -21,8 +21,7 @@ pub fn scan_mods(
 	for path in list_dir(mods_dir)? {
 		if path.is_dir() {
 			entries.push(folder_entry(path, profile)?);
-		}
-		else if let Some(enabled) = plugin_file_state(&path, profile) {
+		} else if let Some(enabled) = plugin_file_state(&path, profile) {
 			entries.push(plugin_entry(path, enabled, profile));
 		}
 	}
@@ -75,8 +74,7 @@ fn collect_plugin_files(
 	for path in list_dir(dir)? {
 		if path.is_dir() {
 			files.extend(collect_plugin_files(&path, profile)?);
-		}
-		else if plugin_file_state(&path, profile).is_some() {
+		} else if plugin_file_state(&path, profile).is_some() {
 			files.push(path);
 		}
 	}
@@ -91,11 +89,9 @@ fn folder_entry(path: PathBuf, profile: &GameProfileProps) -> Result<ModEntryPro
 		.collect::<Vec<_>>();
 	let state = if states.iter().any(|enabled| *enabled) {
 		ModStateEnum::Enabled
-	}
-	else if states.is_empty() {
+	} else if states.is_empty() {
 		ModStateEnum::Empty
-	}
-	else {
+	} else {
 		ModStateEnum::Disabled
 	};
 	Ok(ModEntryProps {
@@ -120,8 +116,7 @@ fn plugin_entry(path: PathBuf, enabled: bool, profile: &GameProfileProps) -> Mod
 		kind: ModKindEnum::Plugin,
 		state: if enabled {
 			ModStateEnum::Enabled
-		}
-		else {
+		} else {
 			ModStateEnum::Disabled
 		},
 	}
