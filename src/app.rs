@@ -85,7 +85,11 @@ impl GenoModApp {
 				ui.label(RichText::new(&game.name).size(26.0).strong());
 			},
 			|ui| {
-				launcher::render::render_buttons(ui, &mut self.session, &mut self.launcher);
+				launcher::render::render_buttons(
+					ui,
+					&mut self.session,
+					&mut self.launcher,
+				);
 				game_log::render::render_button(ui, &mut self.session);
 			},
 		);
@@ -96,9 +100,11 @@ impl GenoModApp {
 				ui.add_space(theme::SPACING);
 				mod_list::render::render(ui, &mut self.session, &mut self.mod_list);
 			}
-			WorkspaceTabEnum::Config => {
-				configurator::render::render(ui, &mut self.session, &mut self.configurator)
-			}
+			WorkspaceTabEnum::Config => configurator::render::render(
+				ui,
+				&mut self.session,
+				&mut self.configurator,
+			),
 			WorkspaceTabEnum::Profile => {
 				profile::render::render(ui, &mut self.session, &mut self.profile)
 			}

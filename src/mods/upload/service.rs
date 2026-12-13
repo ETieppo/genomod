@@ -17,11 +17,13 @@ pub fn install(
 	profile: &GameProfileProps,
 ) -> Result<String, AppErrorEnum> {
 	let source_name = entry_name(source);
-	let archive_stem = strip_suffix_ignore_case(&source_name, &format!(".{ARCHIVE_EXTENSION}"))
-		.filter(|_| source.is_file())
-		.map(str::to_owned);
-	let is_plugin =
-		source.is_file() && strip_suffix_ignore_case(&source_name, &profile.plugin_suffix()).is_some();
+	let archive_stem =
+		strip_suffix_ignore_case(&source_name, &format!(".{ARCHIVE_EXTENSION}"))
+			.filter(|_| source.is_file())
+			.map(str::to_owned);
+	let is_plugin = source.is_file()
+		&& strip_suffix_ignore_case(&source_name, &profile.plugin_suffix())
+			.is_some();
 	if !source.is_dir() && archive_stem.is_none() && !is_plugin {
 		return Err(AppErrorEnum::Validation(format!(
 			"\"{source_name}\" is not a .{} plugin, a folder or a .{ARCHIVE_EXTENSION} archive",
@@ -30,7 +32,9 @@ pub fn install(
 	}
 	let target_name = archive_stem.clone().unwrap_or(source_name);
 	let target = mods_dir.join(&target_name);
-	if target.exists() || with_name_suffix(&target, &profile.disabled_suffix).exists() {
+	if target.exists()
+		|| with_name_suffix(&target, &profile.disabled_suffix).exists()
+	{
 		return Err(AppErrorEnum::Conflict(target_name));
 	}
 	fs::create_dir_all(mods_dir).map_err(io_error("create", mods_dir))?;
@@ -57,12 +61,16 @@ fn copy_dir_recursive(from: &Path, to: &Path) -> Result<(), AppErrorEnum> {
 	Ok(())
 }
 
-fn extract_archive(archive_path: &Path, target: &Path) -> Result<(), AppErrorEnum> {
+fn extract_archive(
+	archive_path: &Path,
+	target: &Path,
+) -> Result<(), AppErrorEnum> {
 	let archive_error = |source| AppErrorEnum::Archive {
 		path: archive_path.to_path_buf(),
 		source,
 	};
-	let file = fs::File::open(archive_path).map_err(io_error("open", archive_path))?;
+	let file =
+		fs::File::open(archive_path).map_err(io_error("open", archive_path))?;
 	let mut archive = zip::ZipArchive::new(file).map_err(archive_error)?;
 	fs::create_dir_all(target).map_err(io_error("create", target))?;
 	archive.extract(target).map_err(archive_error)

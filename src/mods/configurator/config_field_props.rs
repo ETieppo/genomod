@@ -38,7 +38,8 @@ impl ConfigFieldProps {
 	pub fn serialized_line(&self) -> String {
 		let value = match (&self.current, &self.setting_type) {
 			(SettingValueEnum::Flags(selected), SettingTypeEnum::Flags(options))
-				if selected.is_empty() && options.iter().any(|option| option == EMPTY_FLAGS_VALUE) =>
+				if selected.is_empty()
+					&& options.iter().any(|option| option == EMPTY_FLAGS_VALUE) =>
 			{
 				EMPTY_FLAGS_VALUE.to_owned()
 			}

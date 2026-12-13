@@ -36,7 +36,9 @@ fn fades_out_then_finishes() {
 #[test]
 fn overlay_never_brightens_while_fading() {
 	let samples = (0..=100)
-		.map(|step| FADE_OUT_START + (TOTAL_DURATION - FADE_OUT_START) * step as f32 / 101.0)
+		.map(|step| {
+			FADE_OUT_START + (TOTAL_DURATION - FADE_OUT_START) * step as f32 / 101.0
+		})
 		.filter_map(frame_at)
 		.map(|frame| frame.overlay_opacity)
 		.collect::<Vec<_>>();

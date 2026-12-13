@@ -14,8 +14,13 @@ use crate::mods::game_log::state::GameLogStateProps;
 
 const OPEN_LOG_LABEL: &str = "Open log";
 
-pub fn watch(ctx: &egui::Context, session: &mut SessionProps, state: &mut GameLogStateProps) {
-	let (Some(game), Some(profile)) = (session.selected_game().cloned(), session.selected_profile())
+pub fn watch(
+	ctx: &egui::Context,
+	session: &mut SessionProps,
+	state: &mut GameLogStateProps,
+) {
+	let (Some(game), Some(profile)) =
+		(session.selected_game().cloned(), session.selected_profile())
 	else {
 		return;
 	};
@@ -37,7 +42,8 @@ pub fn watch(ctx: &egui::Context, session: &mut SessionProps, state: &mut GameLo
 }
 
 pub fn render_button(ui: &mut Ui, session: &mut SessionProps) {
-	let (Some(game), Some(profile)) = (session.selected_game().cloned(), session.selected_profile())
+	let (Some(game), Some(profile)) =
+		(session.selected_game().cloned(), session.selected_profile())
 	else {
 		return;
 	};

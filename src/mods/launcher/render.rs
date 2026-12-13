@@ -20,7 +20,11 @@ use crate::mods::launcher::service::next_phase;
 use crate::mods::launcher::service::stop;
 use crate::mods::launcher::state::LauncherStateProps;
 
-pub fn watch(ctx: &egui::Context, session: &mut SessionProps, state: &mut LauncherStateProps) {
+pub fn watch(
+	ctx: &egui::Context,
+	session: &mut SessionProps,
+	state: &mut LauncherStateProps,
+) {
 	let Some(game) = session.selected_game().cloned() else {
 		return;
 	};
@@ -46,7 +50,8 @@ pub fn watch(ctx: &egui::Context, session: &mut SessionProps, state: &mut Launch
 	let now = Instant::now();
 	state.last_checked_at = Some(now);
 	state.running_pids = find_game_processes(system, &game.install_dir);
-	let (phase, action) = next_phase(state.phase, !state.running_pids.is_empty(), now);
+	let (phase, action) =
+		next_phase(state.phase, !state.running_pids.is_empty(), now);
 	state.phase = phase;
 	match action {
 		LaunchActionEnum::Wait => {}
@@ -65,7 +70,11 @@ pub fn watch(ctx: &egui::Context, session: &mut SessionProps, state: &mut Launch
 	}
 }
 
-pub fn render_buttons(ui: &mut Ui, session: &mut SessionProps, state: &mut LauncherStateProps) {
+pub fn render_buttons(
+	ui: &mut Ui,
+	session: &mut SessionProps,
+	state: &mut LauncherStateProps,
+) {
 	let Some(game) = session.selected_game().cloned() else {
 		return;
 	};
@@ -122,7 +131,11 @@ pub fn render_buttons(ui: &mut Ui, session: &mut SessionProps, state: &mut Launc
 	);
 }
 
-fn start(session: &mut SessionProps, state: &mut LauncherStateProps, game: &GameProps) {
+fn start(
+	session: &mut SessionProps,
+	state: &mut LauncherStateProps,
+	game: &GameProps,
+) {
 	if session.report(launch(game.app_id)).is_some() {
 		let now = Instant::now();
 		state.phase = LaunchPhaseEnum::Starting {

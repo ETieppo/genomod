@@ -18,7 +18,9 @@ pub fn load_config_files(
 	let suffix = format!(".{extension}");
 	let mut files = Vec::new();
 	for path in list_dir(config_dir)? {
-		if path.is_file() && strip_suffix_ignore_case(&entry_name(&path), &suffix).is_some() {
+		if path.is_file()
+			&& strip_suffix_ignore_case(&entry_name(&path), &suffix).is_some()
+		{
 			files.push(load_config_file(&path)?);
 		}
 	}
@@ -31,7 +33,9 @@ pub fn load_config_file(path: &Path) -> Result<ConfigFileProps, AppErrorEnum> {
 	Ok(parse_config(path, &content, modified_at(path)))
 }
 
-pub fn save_config_file(file: &mut ConfigFileProps) -> Result<(), AppErrorEnum> {
+pub fn save_config_file(
+	file: &mut ConfigFileProps,
+) -> Result<(), AppErrorEnum> {
 	if modified_at(&file.path) != file.loaded_modified_at {
 		return Err(AppErrorEnum::Validation(format!(
 			"{} changed on disk since it was opened; reload it before saving",

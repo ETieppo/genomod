@@ -20,6 +20,8 @@ fn main() -> eframe::Result {
 	eframe::run_native(
 		APP_NAME,
 		native_options,
-		Box::new(|creation_context| Ok(Box::new(GenoModApp::new(&creation_context.egui_ctx)))),
+		Box::new(|creation_context| {
+			Ok(Box::new(GenoModApp::new(&creation_context.egui_ctx)))
+		}),
 	)
 }

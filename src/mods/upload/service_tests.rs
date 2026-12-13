@@ -87,7 +87,9 @@ fn refuses_to_replace_an_installed_mod() {
 	let plugin = write_file(&source, "Camera.dll", b"new");
 	write_file(&mods, "Camera.dll", b"old");
 	let error = install(&plugin, &mods, &test_profile()).unwrap_err();
-	assert!(matches!(error, AppErrorEnum::Conflict(name) if name == "Camera.dll"));
+	assert!(
+		matches!(error, AppErrorEnum::Conflict(name) if name == "Camera.dll")
+	);
 	assert_eq!(fs::read(mods.join("Camera.dll")).unwrap(), b"old");
 }
 

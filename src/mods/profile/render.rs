@@ -13,8 +13,13 @@ use crate::mods::profile::state::ProfileStateProps;
 
 const LABEL_WIDTH: f32 = 170.0;
 
-pub fn render(ui: &mut Ui, session: &mut SessionProps, state: &mut ProfileStateProps) {
-	let (Some(game), Some(stored)) = (session.selected_game().cloned(), session.selected_profile())
+pub fn render(
+	ui: &mut Ui,
+	session: &mut SessionProps,
+	state: &mut ProfileStateProps,
+) {
+	let (Some(game), Some(stored)) =
+		(session.selected_game().cloned(), session.selected_profile())
 	else {
 		return;
 	};

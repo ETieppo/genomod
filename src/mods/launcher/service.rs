@@ -28,7 +28,10 @@ pub fn create_system() -> Result<System, AppErrorEnum> {
 	System::new().map_err(|error| AppErrorEnum::Processes(error.to_string()))
 }
 
-pub fn find_game_processes(system: &mut System, install_dir: &Path) -> Vec<Pid> {
+pub fn find_game_processes(
+	system: &mut System,
+	install_dir: &Path,
+) -> Vec<Pid> {
 	system.refresh_processes_specifics(
 		ProcessesToUpdate::All,
 		true,
@@ -38,7 +41,9 @@ pub fn find_game_processes(system: &mut System, install_dir: &Path) -> Vec<Pid> 
 	system
 		.processes()
 		.iter()
-		.filter(|(pid, process)| Some(**pid) != own_pid && is_game_process(process.exe(), install_dir))
+		.filter(|(pid, process)| {
+			Some(**pid) != own_pid && is_game_process(process.exe(), install_dir)
+		})
 		.map(|(pid, _)| *pid)
 		.collect()
 }
@@ -68,7 +73,8 @@ pub fn next_phase(
 	is_running: bool,
 	now: Instant,
 ) -> (LaunchPhaseEnum, LaunchActionEnum) {
-	let waited = |since: Instant, limit: Duration| now.duration_since(since) >= limit;
+	let waited =
+		|since: Instant, limit: Duration| now.duration_since(since) >= limit;
 	match phase {
 		LaunchPhaseEnum::Idle | LaunchPhaseEnum::Running if is_running => {
 			(LaunchPhaseEnum::Running, LaunchActionEnum::Wait)
@@ -79,7 +85,9 @@ pub fn next_phase(
 		LaunchPhaseEnum::Starting { .. } if is_running => {
 			(LaunchPhaseEnum::Running, LaunchActionEnum::Wait)
 		}
-		LaunchPhaseEnum::Starting { requested_at, .. } if waited(requested_at, LAUNCH_TIMEOUT) => {
+		LaunchPhaseEnum::Starting { requested_at, .. }
+			if waited(requested_at, LAUNCH_TIMEOUT) =>
+		{
 			(LaunchPhaseEnum::Idle, LaunchActionEnum::ReportLaunchTimeout)
 		}
 		LaunchPhaseEnum::Starting {
@@ -92,7 +100,9 @@ pub fn next_phase(
 			},
 			LaunchActionEnum::Launch,
 		),
-		LaunchPhaseEnum::Stopping(_) if !is_running => (LaunchPhaseEnum::Idle, LaunchActionEnum::Wait),
+		LaunchPhaseEnum::Stopping(_) if !is_running => {
+			(LaunchPhaseEnum::Idle, LaunchActionEnum::Wait)
+		}
 		LaunchPhaseEnum::Restarting(_) if !is_running => (
 			LaunchPhaseEnum::Starting {
 				requested_at: now,

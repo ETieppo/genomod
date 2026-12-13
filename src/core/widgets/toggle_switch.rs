@@ -13,16 +13,20 @@ const SWITCH_HEIGHT: f32 = 22.0;
 const KNOB_INSET: f32 = 4.0;
 
 pub fn toggle_switch(ui: &mut Ui, on: &mut bool) -> Response {
-	let (rect, mut response) =
-		ui.allocate_exact_size(egui::vec2(SWITCH_WIDTH, SWITCH_HEIGHT), Sense::click());
+	let (rect, mut response) = ui.allocate_exact_size(
+		egui::vec2(SWITCH_WIDTH, SWITCH_HEIGHT),
+		Sense::click(),
+	);
 	if response.clicked() {
 		*on = !*on;
 		response.mark_changed();
 	}
 	if ui.is_rect_visible(rect) {
 		let progress = ui.ctx().animate_bool_responsive(response.id, *on);
-		let track_color = theme::SURFACE_HOVER.lerp_to_gamma(theme::ACCENT, progress);
-		let knob_color = theme::TEXT_MUTED.lerp_to_gamma(theme::BACKGROUND, progress);
+		let track_color =
+			theme::SURFACE_HOVER.lerp_to_gamma(theme::ACCENT, progress);
+		let knob_color =
+			theme::TEXT_MUTED.lerp_to_gamma(theme::BACKGROUND, progress);
 		let outline = if response.hovered() {
 			theme::ACCENT
 		} else {

@@ -29,13 +29,15 @@ impl SettingsProps {
 		if !path.exists() {
 			return Ok(Self::default());
 		}
-		let contents = fs::read_to_string(&path).map_err(io_error("read", &path))?;
-		toml::from_str(&contents).map_err(|error| AppErrorEnum::Settings(error.to_string()))
+		let contents =
+			fs::read_to_string(&path).map_err(io_error("read", &path))?;
+		toml::from_str(&contents)
+			.map_err(|error| AppErrorEnum::Settings(error.to_string()))
 	}
 
 	pub fn save(&self) -> Result<(), AppErrorEnum> {
-		let contents =
-			toml::to_string_pretty(self).map_err(|error| AppErrorEnum::Settings(error.to_string()))?;
+		let contents = toml::to_string_pretty(self)
+			.map_err(|error| AppErrorEnum::Settings(error.to_string()))?;
 		write_atomically(&settings_path()?, &contents)
 	}
 
@@ -67,5 +69,9 @@ impl SettingsProps {
 fn settings_path() -> Result<PathBuf, AppErrorEnum> {
 	config_root()
 		.map(|dir| dir.join(SETTINGS_DIR_NAME).join(SETTINGS_FILE_NAME))
-		.ok_or_else(|| AppErrorEnum::Settings("no configuration directory on this system".to_owned()))
+		.ok_or_else(|| {
+			AppErrorEnum::Settings(
+				"no configuration directory on this system".to_owned(),
+			)
+		})
 }

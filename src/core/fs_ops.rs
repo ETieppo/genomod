@@ -22,7 +22,10 @@ pub fn with_name_suffix(path: &Path, suffix: &str) -> PathBuf {
 	path.with_file_name(name)
 }
 
-pub fn strip_suffix_ignore_case<'a>(text: &'a str, suffix: &str) -> Option<&'a str> {
+pub fn strip_suffix_ignore_case<'a>(
+	text: &'a str,
+	suffix: &str,
+) -> Option<&'a str> {
 	let split = text.len().checked_sub(suffix.len())?;
 	(text.is_char_boundary(split) && text[split..].eq_ignore_ascii_case(suffix))
 		.then(|| &text[..split])
@@ -42,12 +45,16 @@ pub fn rename(from: &Path, to: &Path) -> Result<(), AppErrorEnum> {
 	fs::rename(from, to).map_err(io_error("rename", from))
 }
 
-pub fn write_atomically(path: &Path, contents: &str) -> Result<(), AppErrorEnum> {
+pub fn write_atomically(
+	path: &Path,
+	contents: &str,
+) -> Result<(), AppErrorEnum> {
 	if let Some(parent) = path.parent() {
 		fs::create_dir_all(parent).map_err(io_error("create", parent))?;
 	}
 	let temporary_path = with_name_suffix(path, TEMPORARY_SUFFIX);
-	fs::write(&temporary_path, contents).map_err(io_error("write", &temporary_path))?;
+	fs::write(&temporary_path, contents)
+		.map_err(io_error("write", &temporary_path))?;
 	fs::rename(&temporary_path, path).map_err(io_error("replace", path))
 }
 

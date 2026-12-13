@@ -11,7 +11,10 @@ use crate::mods::mod_list::mod_entry_props::ModEntryProps;
 use crate::mods::mod_list::service::scan_mods;
 use crate::mods::mod_list::service::set_enabled;
 
-fn entry<'a>(entries: &'a [ModEntryProps], display_name: &str) -> &'a ModEntryProps {
+fn entry<'a>(
+	entries: &'a [ModEntryProps],
+	display_name: &str,
+) -> &'a ModEntryProps {
 	entries
 		.iter()
 		.find(|entry| entry.display_name == display_name)
@@ -65,7 +68,8 @@ fn scan_mods_aggregates_folder_states() {
 #[test]
 fn scan_mods_reports_a_missing_mods_dir() {
 	let dir = tempfile::tempdir().unwrap();
-	let error = scan_mods(&dir.path().join("missing"), &test_profile()).unwrap_err();
+	let error =
+		scan_mods(&dir.path().join("missing"), &test_profile()).unwrap_err();
 	assert!(matches!(error, AppErrorEnum::Io { .. }));
 }
 
@@ -73,9 +77,11 @@ fn scan_mods_reports_a_missing_mods_dir() {
 fn set_enabled_toggles_a_plugin_file() {
 	let dir = tempfile::tempdir().unwrap();
 	write_file(dir.path(), "Camera.dll", b"");
-	set_enabled(entry(&scan(dir.path()), "Camera"), false, &test_profile()).unwrap();
+	set_enabled(entry(&scan(dir.path()), "Camera"), false, &test_profile())
+		.unwrap();
 	assert_eq!(file_names(dir.path()), ["Camera.dll.disabled"]);
-	set_enabled(entry(&scan(dir.path()), "Camera"), true, &test_profile()).unwrap();
+	set_enabled(entry(&scan(dir.path()), "Camera"), true, &test_profile())
+		.unwrap();
 	assert_eq!(file_names(dir.path()), ["Camera.dll"]);
 }
 
@@ -85,7 +91,8 @@ fn set_enabled_toggles_every_plugin_in_a_folder() {
 	write_file(dir.path(), "Pack/a.dll", b"");
 	write_file(dir.path(), "Pack/nested/b.dll.disabled", b"");
 	write_file(dir.path(), "Pack/readme.txt", b"");
-	set_enabled(entry(&scan(dir.path()), "Pack"), false, &test_profile()).unwrap();
+	set_enabled(entry(&scan(dir.path()), "Pack"), false, &test_profile())
+		.unwrap();
 	assert_eq!(
 		file_names(&dir.path().join("Pack")),
 		["a.dll.disabled", "nested", "readme.txt"]
@@ -113,6 +120,8 @@ fn set_enabled_refuses_to_overwrite_an_existing_plugin() {
 		.find(|entry| entry.state == ModStateEnum::Disabled)
 		.unwrap();
 	let error = set_enabled(disabled, true, &test_profile()).unwrap_err();
-	assert!(matches!(error, AppErrorEnum::Conflict(name) if name == "Camera.dll"));
+	assert!(
+		matches!(error, AppErrorEnum::Conflict(name) if name == "Camera.dll")
+	);
 	assert_eq!(fs::read(dir.path().join("Camera.dll")).unwrap(), b"enabled");
 }

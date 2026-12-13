@@ -29,8 +29,13 @@ use crate::mods::configurator::text::humanize_identifier;
 
 const FILE_LIST_WIDTH: f32 = 250.0;
 
-pub fn render(ui: &mut Ui, session: &mut SessionProps, state: &mut ConfiguratorStateProps) {
-	let (Some(game), Some(profile)) = (session.selected_game().cloned(), session.selected_profile())
+pub fn render(
+	ui: &mut Ui,
+	session: &mut SessionProps,
+	state: &mut ConfiguratorStateProps,
+) {
+	let (Some(game), Some(profile)) =
+		(session.selected_game().cloned(), session.selected_profile())
 	else {
 		return;
 	};
@@ -62,7 +67,13 @@ pub fn render(ui: &mut Ui, session: &mut SessionProps, state: &mut ConfiguratorS
 			..Margin::ZERO
 		}))
 		.show(ui, |ui| {
-			render_file_list(ui, session, state, &config_dir, &profile.config_extension)
+			render_file_list(
+				ui,
+				session,
+				state,
+				&config_dir,
+				&profile.config_extension,
+			)
 		});
 	egui::CentralPanel::no_frame().show(ui, |ui| {
 		if let Some(file) = state.files.get_mut(state.selected_index) {
@@ -175,12 +186,14 @@ fn render_file_editor(
 	filter: &mut String,
 ) {
 	let dirty_count = file.dirty_count();
-	let save_shortcut =
-		ui.input_mut(|input| input.consume_key(egui::Modifiers::COMMAND, egui::Key::S));
+	let save_shortcut = ui.input_mut(|input| {
+		input.consume_key(egui::Modifiers::COMMAND, egui::Key::S)
+	});
 	ui.horizontal(|ui| {
 		ui.vertical(|ui| {
 			ui.heading(RichText::new(&file.title).strong());
-			let subtitle = file.guid.clone().unwrap_or_else(|| entry_name(&file.path));
+			let subtitle =
+				file.guid.clone().unwrap_or_else(|| entry_name(&file.path));
 			ui.label(RichText::new(subtitle).monospace().color(theme::TEXT_MUTED));
 		});
 		ui.with_layout(Layout::right_to_left(Align::Center), |ui| {

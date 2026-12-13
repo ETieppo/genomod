@@ -19,13 +19,20 @@ const CHOICE_POPUP_HEIGHT: f32 = 320.0;
 const FLOAT_DRAG_SPEED: f64 = 0.01;
 const FLOAT_DECIMALS: usize = 4;
 
-pub fn render_field(ui: &mut Ui, field_index: usize, field: &mut ConfigFieldProps) {
+pub fn render_field(
+	ui: &mut Ui,
+	field_index: usize,
+	field: &mut ConfigFieldProps,
+) {
 	theme::card_frame().show(ui, |ui| {
 		ui.set_width(ui.available_width());
-		let editor_width = (ui.available_width() * EDITOR_WIDTH_RATIO).min(MAX_EDITOR_WIDTH);
+		let editor_width =
+			(ui.available_width() * EDITOR_WIDTH_RATIO).min(MAX_EDITOR_WIDTH);
 		ui.horizontal(|ui| {
 			ui.vertical(|ui| {
-				ui.set_width(ui.available_width() - editor_width - ui.spacing().item_spacing.x);
+				ui.set_width(
+					ui.available_width() - editor_width - ui.spacing().item_spacing.x,
+				);
 				render_field_label(ui, field);
 			});
 			ui.allocate_ui_with_layout(
@@ -84,7 +91,11 @@ fn render_field_label(ui: &mut Ui, field: &ConfigFieldProps) {
 	}
 }
 
-fn render_editor(ui: &mut Ui, setting_type: &SettingTypeEnum, value: &mut SettingValueEnum) {
+fn render_editor(
+	ui: &mut Ui,
+	setting_type: &SettingTypeEnum,
+	value: &mut SettingValueEnum,
+) {
 	let width = ui.available_width();
 	match (setting_type, value) {
 		(SettingTypeEnum::Boolean, SettingValueEnum::Boolean(on)) => {
@@ -97,7 +108,10 @@ fn render_editor(ui: &mut Ui, setting_type: &SettingTypeEnum, value: &mut Settin
 				},
 			);
 		}
-		(SettingTypeEnum::Integer { min, max, bounded }, SettingValueEnum::Integer(number)) => {
+		(
+			SettingTypeEnum::Integer { min, max, bounded },
+			SettingValueEnum::Integer(number),
+		) => {
 			if *bounded && max.saturating_sub(*min) <= MAX_SLIDER_STEPS {
 				ui.spacing_mut().slider_width = width - 80.0;
 				ui.add(egui::Slider::new(number, *min..=*max));
@@ -105,10 +119,15 @@ fn render_editor(ui: &mut Ui, setting_type: &SettingTypeEnum, value: &mut Settin
 				ui.add(egui::DragValue::new(number).range(*min..=*max).speed(1));
 			}
 		}
-		(SettingTypeEnum::Float { min, max, bounded }, SettingValueEnum::Float(number)) => {
+		(
+			SettingTypeEnum::Float { min, max, bounded },
+			SettingValueEnum::Float(number),
+		) => {
 			if *bounded {
 				ui.spacing_mut().slider_width = width - 80.0;
-				ui.add(egui::Slider::new(number, *min..=*max).max_decimals(FLOAT_DECIMALS));
+				ui.add(
+					egui::Slider::new(number, *min..=*max).max_decimals(FLOAT_DECIMALS),
+				);
 			} else {
 				ui.add(
 					egui::DragValue::new(number)
@@ -147,11 +166,17 @@ fn render_editor(ui: &mut Ui, setting_type: &SettingTypeEnum, value: &mut Settin
 	}
 }
 
-fn toggle_flag(options: &[String], selected: &mut Vec<String>, option: &str, is_selected: bool) {
+fn toggle_flag(
+	options: &[String],
+	selected: &mut Vec<String>,
+	option: &str,
+	is_selected: bool,
+) {
 	if is_selected {
 		selected.retain(|flag| flag != option);
 	} else {
 		selected.push(option.to_owned());
 	}
-	selected.sort_by_key(|flag| options.iter().position(|candidate| candidate == flag));
+	selected
+		.sort_by_key(|flag| options.iter().position(|candidate| candidate == flag));
 }

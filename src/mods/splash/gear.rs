@@ -26,7 +26,8 @@ const ERASE_OUTER_RADIUS: f32 = 0.306_25;
 pub fn gear_outline(rotation: f32) -> Vec<Pos2> {
 	let mut corners = vec![(RING_START_ANGLE, ROOT_RADIUS)];
 	for center in tooth_centers(rotation) {
-		let height = smoothstep((distance_to_ring_end(center) - TAPER_START) / TAPER_LENGTH);
+		let height =
+			smoothstep((distance_to_ring_end(center) - TAPER_START) / TAPER_LENGTH);
 		if height <= 0.0 {
 			continue;
 		}
@@ -41,15 +42,20 @@ pub fn gear_outline(rotation: f32) -> Vec<Pos2> {
 	corners.push((RING_END_ANGLE, ROOT_RADIUS));
 	let clamped = corners
 		.into_iter()
-		.map(|(angle, radius)| (angle.clamp(RING_START_ANGLE, RING_END_ANGLE), radius))
+		.map(|(angle, radius)| {
+			(angle.clamp(RING_START_ANGLE, RING_END_ANGLE), radius)
+		})
 		.collect::<Vec<_>>();
 	let mut points = Vec::new();
 	for pair in clamped.windows(2) {
-		let [(start_angle, start_radius), (end_angle, end_radius)] = [pair[0], pair[1]];
+		let [(start_angle, start_radius), (end_angle, end_radius)] =
+			[pair[0], pair[1]];
 		if start_radius == end_radius {
-			let steps = ((end_angle - start_angle) / ARC_STEP).ceil().max(1.0) as usize;
+			let steps =
+				((end_angle - start_angle) / ARC_STEP).ceil().max(1.0) as usize;
 			points.extend((0..steps).map(|step| {
-				let angle = start_angle + (end_angle - start_angle) * step as f32 / steps as f32;
+				let angle =
+					start_angle + (end_angle - start_angle) * step as f32 / steps as f32;
 				polar(angle, start_radius)
 			}));
 		} else {

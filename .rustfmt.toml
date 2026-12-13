@@ -2,6 +2,7 @@ hard_tabs = true
 use_field_init_shorthand = true
 use_try_shorthand = true
 tab_spaces = 2
+max_width = 80
 # unstable_features = true                # needed to enable next lines
 # where_single_line = true                # unstable
 # wrap_comments = true                    # unstable

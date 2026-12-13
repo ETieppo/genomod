@@ -12,7 +12,8 @@ use crate::mods::splash::gear::gear_outline;
 
 const GEAR_ALPHA: f32 = 0.92;
 const GEAR_RED: [f32; 6] = [5.719, -5.573, 6.983, 10.202, -8.169, -10.194];
-const GEAR_GREEN: [f32; 6] = [68.562, -56.099, 36.591, 523.426, -195.776, -112.264];
+const GEAR_GREEN: [f32; 6] =
+	[68.562, -56.099, 36.591, 523.426, -195.776, -112.264];
 const GEAR_BLUE: [f32; 6] = [154.759, -9.339, -8.907, 230.64, -59.117, -20.745];
 
 pub fn paint_logo(
@@ -59,7 +60,11 @@ fn gear_color(rect: Rect, position: Pos2, opacity: f32) -> Color32 {
 			.sum::<f32>()
 			.clamp(0.0, 255.0) as u8
 	};
-	let fitted = Color32::from_rgb(channel(GEAR_RED), channel(GEAR_GREEN), channel(GEAR_BLUE));
+	let fitted = Color32::from_rgb(
+		channel(GEAR_RED),
+		channel(GEAR_GREEN),
+		channel(GEAR_BLUE),
+	);
 	theme::BACKGROUND
 		.lerp_to_gamma(fitted, GEAR_ALPHA)
 		.gamma_multiply(opacity)

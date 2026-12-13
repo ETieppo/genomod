@@ -8,7 +8,10 @@ use crate::mods::configurator::config_file_props::ConfigFileProps;
 const ATTRIBUTE_PROLOG: [u8; 2] = [0x01, 0x00];
 const MAX_SINGLE_BYTE_LENGTH: usize = 0x7F;
 
-pub fn find_config_index(files: &[ConfigFileProps], focus: &ConfigFocusProps) -> Option<usize> {
+pub fn find_config_index(
+	files: &[ConfigFileProps],
+	focus: &ConfigFocusProps,
+) -> Option<usize> {
 	let plugin_binaries = focus
 		.plugin_files
 		.iter()
@@ -43,7 +46,10 @@ fn declares_plugin_guid(binary: &[u8], guid: &str) -> bool {
 		.any(|window| window == attribute_blob)
 }
 
-fn shares_name_with_plugin(config_path: &Path, focus: &ConfigFocusProps) -> bool {
+fn shares_name_with_plugin(
+	config_path: &Path,
+	focus: &ConfigFocusProps,
+) -> bool {
 	let Some(config_stem) = config_path
 		.file_stem()
 		.map(|stem| stem.to_string_lossy().into_owned())

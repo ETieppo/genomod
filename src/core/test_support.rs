@@ -7,7 +7,11 @@ use crate::core::game_props::GameProps;
 
 pub const TEST_APP_ID: u32 = 1;
 
-pub fn write_file(root: &Path, relative_path: &str, contents: &[u8]) -> PathBuf {
+pub fn write_file(
+	root: &Path,
+	relative_path: &str,
+	contents: &[u8],
+) -> PathBuf {
 	let path = root.join(relative_path);
 	if let Some(parent) = path.parent() {
 		fs::create_dir_all(parent).expect("create parent directories");

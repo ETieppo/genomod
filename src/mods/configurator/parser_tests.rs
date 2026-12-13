@@ -30,7 +30,8 @@ fn reads_the_plugin_header() {
 
 #[test]
 fn falls_back_to_the_file_stem_without_a_header() {
-	let file = parse_config(Path::new("config/plain.cfg"), "[A]\nKey = 1\n", None);
+	let file =
+		parse_config(Path::new("config/plain.cfg"), "[A]\nKey = 1\n", None);
 	assert_eq!(file.title, "plain");
 	assert_eq!(file.guid, None);
 }
@@ -171,7 +172,8 @@ fn treats_unknown_types_as_text() {
 
 #[test]
 fn ignores_assignments_outside_sections() {
-	let file = parse_config(Path::new("x.cfg"), "Orphan = 1\n[A]\nKey = 2\n", None);
+	let file =
+		parse_config(Path::new("x.cfg"), "Orphan = 1\n[A]\nKey = 2\n", None);
 	assert_eq!(file.fields.len(), 1);
 	assert_eq!(file.fields[0].key, "Key");
 }

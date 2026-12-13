@@ -3,7 +3,10 @@ use crate::mods::configurator::enums::setting_type_enum::SettingTypeEnum;
 use crate::mods::configurator::enums::setting_value_enum::SettingValueEnum;
 use crate::mods::configurator::test_fixtures::string_list;
 
-fn field(setting_type: SettingTypeEnum, value: SettingValueEnum) -> ConfigFieldProps {
+fn field(
+	setting_type: SettingTypeEnum,
+	value: SettingValueEnum,
+) -> ConfigFieldProps {
 	ConfigFieldProps {
 		section: "Section".to_owned(),
 		key: "Key".to_owned(),
@@ -20,7 +23,8 @@ fn field(setting_type: SettingTypeEnum, value: SettingValueEnum) -> ConfigFieldP
 
 #[test]
 fn is_dirty_tracks_edits() {
-	let mut boolean = field(SettingTypeEnum::Boolean, SettingValueEnum::Boolean(true));
+	let mut boolean =
+		field(SettingTypeEnum::Boolean, SettingValueEnum::Boolean(true));
 	assert!(!boolean.is_dirty());
 	boolean.current = SettingValueEnum::Boolean(false);
 	assert!(boolean.is_dirty());

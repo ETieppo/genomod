@@ -2,7 +2,9 @@ use egui_phosphor::regular as icon;
 use serde::Deserialize;
 use serde::Serialize;
 
-#[derive(Clone, Copy, Debug, Default, PartialEq, Eq, Serialize, Deserialize)]
+#[derive(
+	Clone, Copy, Debug, Default, PartialEq, Eq, Serialize, Deserialize,
+)]
 pub enum WorkspaceTabEnum {
 	#[default]
 	Mods,
@@ -11,7 +13,8 @@ pub enum WorkspaceTabEnum {
 }
 
 impl WorkspaceTabEnum {
-	pub const ALL: [WorkspaceTabEnum; 3] = [Self::Mods, Self::Config, Self::Profile];
+	pub const ALL: [WorkspaceTabEnum; 3] =
+		[Self::Mods, Self::Config, Self::Profile];
 
 	pub fn label(self) -> &'static str {
 		match self {

@@ -27,7 +27,11 @@ const LOGO_MAX_SIZE: f32 = 260.0;
 const TITLE_SIZE: f32 = 30.0;
 const TITLE_GAP: f32 = 22.0;
 
-pub fn render(ctx: &egui::Context, session: &mut SessionProps, state: &mut SplashStateProps) {
+pub fn render(
+	ctx: &egui::Context,
+	session: &mut SessionProps,
+	state: &mut SplashStateProps,
+) {
 	if state.is_finished {
 		return;
 	}
@@ -70,22 +74,32 @@ fn is_skip_requested(ctx: &egui::Context) -> bool {
 	})
 }
 
-fn paint_frame(ui: &Ui, screen: Rect, state: &SplashStateProps, frame: &SplashFrameProps) {
+fn paint_frame(
+	ui: &Ui,
+	screen: Rect,
+	state: &SplashStateProps,
+	frame: &SplashFrameProps,
+) {
 	let painter = ui.painter();
 	let fade = frame.overlay_opacity;
 	painter.rect_filled(screen, 0.0, theme::BACKGROUND.gamma_multiply(fade));
-	let logo_size = (screen.width().min(screen.height()) * LOGO_SCREEN_FRACTION).min(LOGO_MAX_SIZE);
+	let logo_size = (screen.width().min(screen.height()) * LOGO_SCREEN_FRACTION)
+		.min(LOGO_MAX_SIZE);
 	let logo_center = screen.center() - Vec2::Y * (TITLE_SIZE + TITLE_GAP) * 0.5;
 	if let Some(logo) = &state.logo {
 		paint_logo(
 			painter,
-			Rect::from_center_size(logo_center, Vec2::splat(logo_size * frame.logo_scale)),
+			Rect::from_center_size(
+				logo_center,
+				Vec2::splat(logo_size * frame.logo_scale),
+			),
 			logo,
 			frame.gear_angle,
 			frame.logo_opacity * fade,
 		);
 	}
-	let title_top = logo_center.y + logo_size * 0.5 + TITLE_GAP + frame.title_offset;
+	let title_top =
+		logo_center.y + logo_size * 0.5 + TITLE_GAP + frame.title_offset;
 	painter.text(
 		Pos2::new(screen.center().x, title_top),
 		Align2::CENTER_TOP,

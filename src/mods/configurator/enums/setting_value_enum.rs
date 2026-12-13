@@ -15,7 +15,9 @@ impl SettingValueEnum {
 		match self {
 			Self::Boolean(value) => value.to_string(),
 			Self::Integer(value) => value.to_string(),
-			Self::Float(value) => ((value * FLOAT_PRECISION).round() / FLOAT_PRECISION).to_string(),
+			Self::Float(value) => {
+				((value * FLOAT_PRECISION).round() / FLOAT_PRECISION).to_string()
+			}
 			Self::Text(value) | Self::Choice(value) => value.clone(),
 			Self::Flags(values) => values.join(", "),
 		}

@@ -32,8 +32,13 @@ use crate::mods::mod_list::state::ModListStateProps;
 
 const MOD_NAME_SIZE: f32 = 15.5;
 
-pub fn render(ui: &mut Ui, session: &mut SessionProps, state: &mut ModListStateProps) {
-	let (Some(game), Some(profile)) = (session.selected_game().cloned(), session.selected_profile())
+pub fn render(
+	ui: &mut Ui,
+	session: &mut SessionProps,
+	state: &mut ModListStateProps,
+) {
+	let (Some(game), Some(profile)) =
+		(session.selected_game().cloned(), session.selected_profile())
 	else {
 		return;
 	};
@@ -73,7 +78,8 @@ pub fn render(ui: &mut Ui, session: &mut SessionProps, state: &mut ModListStateP
 		.auto_shrink(false)
 		.show(ui, |ui| {
 			for (index, entry) in visible {
-				let awaiting_confirmation = state.pending_removal.as_deref() == Some(entry.path.as_path());
+				let awaiting_confirmation =
+					state.pending_removal.as_deref() == Some(entry.path.as_path());
 				render_mod_card(ui, index, entry, awaiting_confirmation, &mut actions);
 			}
 		});
@@ -103,7 +109,11 @@ fn refresh_if_stale(
 	};
 }
 
-fn render_toolbar(ui: &mut Ui, state: &mut ModListStateProps, actions: &mut Vec<ModActionEnum>) {
+fn render_toolbar(
+	ui: &mut Ui,
+	state: &mut ModListStateProps,
+	actions: &mut Vec<ModActionEnum>,
+) {
 	let enabled = count_in_state(&state.entries, ModStateEnum::Enabled);
 	let disabled = count_in_state(&state.entries, ModStateEnum::Disabled);
 	egui::Sides::new()
@@ -182,7 +192,11 @@ fn render_mod_card(
 	}
 }
 
-fn render_mod_summary(ui: &mut Ui, index: usize, entry: &ModEntryProps) -> Option<ModActionEnum> {
+fn render_mod_summary(
+	ui: &mut Ui,
+	index: usize,
+	entry: &ModEntryProps,
+) -> Option<ModActionEnum> {
 	let mut enabled = entry.state == ModStateEnum::Enabled;
 	let switch = ui
 		.add_enabled_ui(entry.state != ModStateEnum::Empty, |ui| {
@@ -245,7 +259,8 @@ fn render_removal_controls(
 	if ui.button("Cancel").clicked() {
 		return Some(ModActionEnum::CancelRemoval);
 	}
-	let confirm = theme::danger_button(theme::icon_label(icon::TRASH, "Move to trash"));
+	let confirm =
+		theme::danger_button(theme::icon_label(icon::TRASH, "Move to trash"));
 	ui.add(confirm)
 		.clicked()
 		.then_some(ModActionEnum::ConfirmRemoval(index))

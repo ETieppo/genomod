@@ -37,7 +37,9 @@ pub fn render(ui: &mut Ui, session: &mut SessionProps) {
 	);
 	ui.add_space(4.0);
 	if session.games.is_empty() {
-		ui.label(RichText::new("No installed Steam games found.").color(theme::TEXT_MUTED));
+		ui.label(
+			RichText::new("No installed Steam games found.").color(theme::TEXT_MUTED),
+		);
 		return;
 	}
 	let selected_app_id = session.settings.selected_app_id;
@@ -58,7 +60,13 @@ pub fn render(ui: &mut Ui, session: &mut SessionProps) {
 	}
 }
 
-fn game_card(ui: &mut Ui, name: &str, app_id: u32, is_selected: bool, has_profile: bool) -> bool {
+fn game_card(
+	ui: &mut Ui,
+	name: &str,
+	app_id: u32,
+	is_selected: bool,
+	has_profile: bool,
+) -> bool {
 	let detail = if has_profile {
 		format!("{app_id} · custom profile")
 	} else {

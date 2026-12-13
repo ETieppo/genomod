@@ -46,7 +46,10 @@ pub fn render(ctx: &egui::Context, session: &mut SessionProps) {
 	ctx.request_repaint_after(Duration::from_millis(250));
 }
 
-fn render_notice(ui: &mut egui::Ui, notice: &NoticeProps) -> Option<NoticeActionEnum> {
+fn render_notice(
+	ui: &mut egui::Ui,
+	notice: &NoticeProps,
+) -> Option<NoticeActionEnum> {
 	let (glyph, color) = match notice.level {
 		NoticeLevelEnum::Success => (icon::CHECK_CIRCLE, theme::ACCENT),
 		NoticeLevelEnum::Error => (icon::WARNING_CIRCLE, theme::DANGER),
@@ -67,9 +70,12 @@ fn render_notice(ui: &mut egui::Ui, notice: &NoticeProps) -> Option<NoticeAction
 						ui.label(&notice.message);
 					},
 					|ui| {
-						let NoticeActionEnum::OpenFile { label, .. } = notice.action.as_ref()?;
-						let button =
-							theme::highlighted_button(theme::icon_label(icon::ARROW_SQUARE_OUT, label));
+						let NoticeActionEnum::OpenFile { label, .. } =
+							notice.action.as_ref()?;
+						let button = theme::highlighted_button(theme::icon_label(
+							icon::ARROW_SQUARE_OUT,
+							label,
+						));
 						ui.add(button)
 							.clicked()
 							.then(|| notice.action.clone())

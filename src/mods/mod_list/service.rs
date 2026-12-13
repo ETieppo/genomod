@@ -39,8 +39,12 @@ pub fn set_enabled(
 	};
 	for path in plugin_files {
 		let target = match (plugin_file_state(&path, profile), enabled) {
-			(Some(false), true) => without_name_suffix(&path, &profile.disabled_suffix),
-			(Some(true), false) => Some(with_name_suffix(&path, &profile.disabled_suffix)),
+			(Some(false), true) => {
+				without_name_suffix(&path, &profile.disabled_suffix)
+			}
+			(Some(true), false) => {
+				Some(with_name_suffix(&path, &profile.disabled_suffix))
+			}
 			_ => None,
 		};
 		if let Some(target) = target {
@@ -61,7 +65,9 @@ fn plugin_file_state(path: &Path, profile: &GameProfileProps) -> Option<bool> {
 	let name = entry_name(path);
 	let plugin_suffix = profile.plugin_suffix();
 	match strip_suffix_ignore_case(&name, &profile.disabled_suffix) {
-		Some(stripped) => strip_suffix_ignore_case(stripped, &plugin_suffix).map(|_| false),
+		Some(stripped) => {
+			strip_suffix_ignore_case(stripped, &plugin_suffix).map(|_| false)
+		}
 		None => strip_suffix_ignore_case(&name, &plugin_suffix).map(|_| true),
 	}
 }
@@ -81,7 +87,10 @@ fn collect_plugin_files(
 	Ok(files)
 }
 
-fn folder_entry(path: PathBuf, profile: &GameProfileProps) -> Result<ModEntryProps, AppErrorEnum> {
+fn folder_entry(
+	path: PathBuf,
+	profile: &GameProfileProps,
+) -> Result<ModEntryProps, AppErrorEnum> {
 	let plugin_files = collect_plugin_files(&path, profile)?;
 	let states = plugin_files
 		.iter()
@@ -103,12 +112,18 @@ fn folder_entry(path: PathBuf, profile: &GameProfileProps) -> Result<ModEntryPro
 	})
 }
 
-fn plugin_entry(path: PathBuf, enabled: bool, profile: &GameProfileProps) -> ModEntryProps {
+fn plugin_entry(
+	path: PathBuf,
+	enabled: bool,
+	profile: &GameProfileProps,
+) -> ModEntryProps {
 	let name = entry_name(&path);
-	let without_disabled = strip_suffix_ignore_case(&name, &profile.disabled_suffix).unwrap_or(&name);
-	let display_name = strip_suffix_ignore_case(without_disabled, &profile.plugin_suffix())
-		.unwrap_or(without_disabled)
-		.to_owned();
+	let without_disabled =
+		strip_suffix_ignore_case(&name, &profile.disabled_suffix).unwrap_or(&name);
+	let display_name =
+		strip_suffix_ignore_case(without_disabled, &profile.plugin_suffix())
+			.unwrap_or(without_disabled)
+			.to_owned();
 	ModEntryProps {
 		display_name,
 		plugin_files: vec![path.clone()],

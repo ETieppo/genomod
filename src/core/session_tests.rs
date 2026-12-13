@@ -37,7 +37,8 @@ fn set_games_falls_back_to_the_first_game() {
 #[test]
 fn set_games_keeps_a_valid_selection() {
 	let mut session = session(Some(ANOTHER_APP_ID));
-	session.set_games(vec![test_game(SILKSONG_APP_ID), test_game(ANOTHER_APP_ID)]);
+	session
+		.set_games(vec![test_game(SILKSONG_APP_ID), test_game(ANOTHER_APP_ID)]);
 	assert_eq!(session.settings.selected_app_id, Some(ANOTHER_APP_ID));
 }
 

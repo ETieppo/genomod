@@ -21,12 +21,16 @@ pub fn centered_row<LeftResult, RightResult>(
 	add_left: impl FnOnce(&mut Ui) -> LeftResult,
 ) -> (LeftResult, RightResult) {
 	let row_size = egui::vec2(ui.available_width(), height);
-	ui.allocate_ui_with_layout(row_size, Layout::right_to_left(Align::Center), |ui| {
-		let right = add_right(ui);
-		let left = ui
-			.with_layout(Layout::left_to_right(Align::Center), add_left)
-			.inner;
-		(left, right)
-	})
+	ui.allocate_ui_with_layout(
+		row_size,
+		Layout::right_to_left(Align::Center),
+		|ui| {
+			let right = add_right(ui);
+			let left = ui
+				.with_layout(Layout::left_to_right(Align::Center), add_left)
+				.inner;
+			(left, right)
+		},
+	)
 	.inner
 }

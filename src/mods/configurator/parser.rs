@@ -48,7 +48,9 @@ pub fn parse_config(
 		} else if let Some(text) = trimmed.strip_prefix(DESCRIPTION_PREFIX) {
 			let text = text.trim();
 			match section {
-				None if text.starts_with(TITLE_PREFIX) => title = Some(plugin_title(text)),
+				None if text.starts_with(TITLE_PREFIX) => {
+					title = Some(plugin_title(text))
+				}
 				None if text.starts_with(GUID_PREFIX) => {
 					guid = Some(text[GUID_PREFIX.len()..].trim().to_owned())
 				}
@@ -56,7 +58,9 @@ pub fn parse_config(
 			}
 		} else if trimmed.starts_with('#') {
 			read_metadata_line(trimmed, &mut pending);
-		} else if let (Some(section), Some((key, value))) = (&section, trimmed.split_once('=')) {
+		} else if let (Some(section), Some((key, value))) =
+			(&section, trimmed.split_once('='))
+		{
 			let metadata = std::mem::take(&mut pending);
 			fields.push(build_field(
 				section,
@@ -136,7 +140,10 @@ fn build_field(
 	}
 }
 
-fn setting_type_for(type_name: &str, metadata: &PendingMetadataProps) -> SettingTypeEnum {
+fn setting_type_for(
+	type_name: &str,
+	metadata: &PendingMetadataProps,
+) -> SettingTypeEnum {
 	if let Some(options) = &metadata.options {
 		return if metadata.is_flags {
 			SettingTypeEnum::Flags(options.clone())
@@ -183,14 +190,19 @@ fn integer_bounds(type_name: &str) -> Option<(i64, i64)> {
 	}
 }
 
-pub fn parse_value(setting_type: &SettingTypeEnum, raw: &str) -> Option<SettingValueEnum> {
+pub fn parse_value(
+	setting_type: &SettingTypeEnum,
+	raw: &str,
+) -> Option<SettingValueEnum> {
 	match setting_type {
 		SettingTypeEnum::Boolean => raw
 			.to_ascii_lowercase()
 			.parse()
 			.ok()
 			.map(SettingValueEnum::Boolean),
-		SettingTypeEnum::Integer { .. } => raw.parse().ok().map(SettingValueEnum::Integer),
+		SettingTypeEnum::Integer { .. } => {
+			raw.parse().ok().map(SettingValueEnum::Integer)
+		}
 		SettingTypeEnum::Float { .. } => raw
 			.parse::<f64>()
 			.ok()
@@ -232,7 +244,9 @@ fn split_list(text: &str) -> Vec<String> {
 fn plugin_title(header: &str) -> String {
 	let name_and_version = header[TITLE_PREFIX.len()..].trim();
 	match name_and_version.rsplit_once(" v") {
-		Some((name, version)) if version.starts_with(|character: char| character.is_ascii_digit()) => {
+		Some((name, version))
+			if version.starts_with(|character: char| character.is_ascii_digit()) =>
+		{
 			name.to_owned()
 		}
 		_ => name_and_version.to_owned(),

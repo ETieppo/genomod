@@ -11,7 +11,10 @@ pub fn validate(profile: &GameProfileProps) -> Result<(), AppErrorEnum> {
 	validate_extension("Plugin extension", &profile.plugin_extension)?;
 	validate_extension("Config extension", &profile.config_extension)?;
 	let suffix = &profile.disabled_suffix;
-	if suffix.len() < 2 || !suffix.starts_with('.') || suffix.contains(['/', '\\']) {
+	if suffix.len() < 2
+		|| !suffix.starts_with('.')
+		|| suffix.contains(['/', '\\'])
+	{
 		return Err(AppErrorEnum::Validation(
 			"Disabled suffix must look like \".disabled\"".to_owned(),
 		));
@@ -22,9 +25,9 @@ pub fn validate(profile: &GameProfileProps) -> Result<(), AppErrorEnum> {
 fn validate_relative_dir(label: &str, dir: &str) -> Result<(), AppErrorEnum> {
 	let path = Path::new(dir);
 	let is_inside_game = !dir.trim().is_empty()
-		&& path
-			.components()
-			.all(|component| matches!(component, Component::Normal(_) | Component::CurDir));
+		&& path.components().all(|component| {
+			matches!(component, Component::Normal(_) | Component::CurDir)
+		});
 	if is_inside_game {
 		return Ok(());
 	}
@@ -33,7 +36,10 @@ fn validate_relative_dir(label: &str, dir: &str) -> Result<(), AppErrorEnum> {
 	)))
 }
 
-fn validate_extension(label: &str, extension: &str) -> Result<(), AppErrorEnum> {
+fn validate_extension(
+	label: &str,
+	extension: &str,
+) -> Result<(), AppErrorEnum> {
 	if !extension.is_empty()
 		&& extension
 			.chars()

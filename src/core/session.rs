@@ -36,10 +36,10 @@ impl SessionProps {
 
 	pub fn set_games(&mut self, games: Vec<GameProps>) {
 		self.games = games;
-		let selection_is_valid = self
-			.settings
-			.selected_app_id
-			.is_some_and(|app_id| self.games.iter().any(|game| game.app_id == app_id));
+		let selection_is_valid =
+			self.settings.selected_app_id.is_some_and(|app_id| {
+				self.games.iter().any(|game| game.app_id == app_id)
+			});
 		if !selection_is_valid {
 			let preferred = self
 				.games

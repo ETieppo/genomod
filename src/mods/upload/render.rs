@@ -63,13 +63,16 @@ pub fn render(ui: &mut Ui, session: &mut SessionProps) {
 						.button(theme::icon_label(icon::FOLDER_PLUS, "Add folder"))
 						.clicked()
 					{
-						picked.extend(rfd::FileDialog::new().pick_folders().unwrap_or_default());
+						picked.extend(
+							rfd::FileDialog::new().pick_folders().unwrap_or_default(),
+						);
 					}
 					if ui
 						.button(theme::icon_label(icon::FILE_PLUS, "Add files"))
 						.clicked()
 					{
-						let extensions = [profile.plugin_extension.as_str(), ARCHIVE_EXTENSION];
+						let extensions =
+							[profile.plugin_extension.as_str(), ARCHIVE_EXTENSION];
 						picked.extend(
 							rfd::FileDialog::new()
 								.add_filter("Mods", &extensions)
@@ -91,12 +94,18 @@ pub fn render(ui: &mut Ui, session: &mut SessionProps) {
 						} else {
 							"Drop mods anywhere in the window"
 						};
-						ui.add(egui::Label::new(RichText::new(title).strong().size(TITLE_SIZE)).truncate());
+						ui.add(
+							egui::Label::new(RichText::new(title).strong().size(TITLE_SIZE))
+								.truncate(),
+						);
 						let hint = format!(
 							".{} plugins, mod folders or .{ARCHIVE_EXTENSION} archives",
 							profile.plugin_extension
 						);
-						ui.add(egui::Label::new(RichText::new(hint).color(theme::TEXT_MUTED)).truncate());
+						ui.add(
+							egui::Label::new(RichText::new(hint).color(theme::TEXT_MUTED))
+								.truncate(),
+						);
 					});
 				},
 			);
@@ -107,7 +116,8 @@ pub fn render(ui: &mut Ui, session: &mut SessionProps) {
 }
 
 fn install_all(session: &mut SessionProps, sources: Vec<PathBuf>) {
-	let (Some(game), Some(profile)) = (session.selected_game().cloned(), session.selected_profile())
+	let (Some(game), Some(profile)) =
+		(session.selected_game().cloned(), session.selected_profile())
 	else {
 		session.notify(NoticeLevelEnum::Error, "Select a game before adding mods");
 		return;

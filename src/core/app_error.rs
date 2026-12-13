@@ -37,7 +37,10 @@ pub enum AppErrorEnum {
 	Validation(String),
 }
 
-pub fn io_error(action: &'static str, path: &Path) -> impl FnOnce(std::io::Error) -> AppErrorEnum {
+pub fn io_error(
+	action: &'static str,
+	path: &Path,
+) -> impl FnOnce(std::io::Error) -> AppErrorEnum {
 	let path = path.to_path_buf();
 	move |source| AppErrorEnum::Io {
 		action,

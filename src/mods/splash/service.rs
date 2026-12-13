@@ -24,7 +24,8 @@ pub fn frame_at(elapsed: f32) -> Option<SplashFrameProps> {
 		return None;
 	}
 	let logo = ease_out_cubic(phase_progress(elapsed, LOGO_START, LOGO_DURATION));
-	let title = ease_out_cubic(phase_progress(elapsed, TITLE_START, TITLE_DURATION));
+	let title =
+		ease_out_cubic(phase_progress(elapsed, TITLE_START, TITLE_DURATION));
 	let fade_out = phase_progress(elapsed, FADE_OUT_START, FADE_OUT_DURATION);
 	Some(SplashFrameProps {
 		logo_opacity: logo,
@@ -54,7 +55,9 @@ pub fn smoothstep(progress: f32) -> f32 {
 }
 
 pub fn decode_logo(png_bytes: &[u8]) -> Result<ColorImage, AppErrorEnum> {
-	let rgba = image::load_from_memory_with_format(png_bytes, image::ImageFormat::Png)?.to_rgba8();
+	let rgba =
+		image::load_from_memory_with_format(png_bytes, image::ImageFormat::Png)?
+			.to_rgba8();
 	let size = [rgba.width() as usize, rgba.height() as usize];
 	Ok(ColorImage::from_rgba_unmultiplied(size, rgba.as_raw()))
 }
