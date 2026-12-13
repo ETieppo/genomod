@@ -69,6 +69,8 @@ jobs:
           </plist>
           EOF
           plutil -lint "$bundle/Contents/Info.plist"
+          codesign --force --deep --sign - "$bundle"
+          codesign --verify --deep --strict "$bundle"
           ln -s /Applications build/Applications
           rm -rf build/genmod.iconset
           hdiutil create -volname "Geno Mod" -srcfolder build -format UDZO dist/genmod-${{ matrix.target_name }}.dmg
